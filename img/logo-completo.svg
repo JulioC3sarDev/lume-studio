@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" fill="none">
+<defs><linearGradient id="lc-fundo" x1="0" y1="0" x2="760" y2="320" gradientUnits="userSpaceOnUse"><stop stop-color="#0a2a78"/><stop offset="1" stop-color="#04112c"/></linearGradient></defs>
+<rect width="760" height="320" rx="24" fill="url(#lc-fundo)"/>
+<g transform="translate(56 58) scale(1.7)">
+<defs>
+  <linearGradient id="lc-b" x1="10" y1="0" x2="40" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#dfe4f7"/></linearGradient>
+  <linearGradient id="lc-y" x1="30" y1="58" x2="90" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd23f"/><stop offset="1" stop-color="#f0a21c"/></linearGradient>
+</defs>
+<path d="M46 0Q50 0 50 5V50Q50 56 45 61L21 89Q17 98 11 98Q3 97 1 87L0 42Q0 14 38 1Q42 0 46 0Z" fill="url(#lc-b)"/>
+<path d="M16 108Q12 106 15 102L47 62Q50 58 56 58H99Q108 58 107 68Q104 92 76 106Q62 112 44 111Z" fill="url(#lc-y)"/>
+</g>
+<text x="288" y="168" fill="#ffffff" font-family="'Bricolage Grotesque','Inter',system-ui,sans-serif" font-weight="800" font-size="124" letter-spacing="-3">Lume</text>
+<text x="292" y="236" fill="#e6ecff" font-family="'Inter',system-ui,sans-serif" font-weight="300" font-size="60" letter-spacing="11">Studio</text>
+<text x="292" y="282" fill="#c9d6f5" font-family="'Inter',system-ui,sans-serif" font-weight="400" font-size="17" letter-spacing="1.6">Sites que conectam sua marca <tspan fill="#ffc62e" font-weight="700">ao mundo.</tspan></text>
+</svg>

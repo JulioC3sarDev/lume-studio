@@ -15,7 +15,7 @@
   janela.setAttribute("aria-label", "Conversa com o Lume Studio");
   janela.hidden = true;
   janela.innerHTML =
-    '<header class="chat-topo"><div class="chat-av" aria-hidden="true"><svg viewBox="0 0 64 64" fill="#1a1400" aria-hidden="true"><g transform="translate(-3 4.5)"><path d="M18 45V28C18 18 24 12 29 5C36 13 38 21 34 29C32 33 29 35 28 38V40H47a5 5 0 0 1 0 10H23a5 5 0 0 1-5-5Z"/></g></svg></div><div><b>Lume Studio</b><small>' + (usaIA() ? "Assistente com IA · pode errar" : "Resposta na hora") + '</small></div>' +
+    '<header class="chat-topo"><div class="chat-av" aria-hidden="true"><svg viewBox="-4 -2 116 118" fill="none" aria-hidden="true"><defs><linearGradient id="ch-b" x1="10" y1="0" x2="40" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#dfe4f7"/></linearGradient><linearGradient id="ch-y" x1="30" y1="58" x2="90" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd23f"/><stop offset="1" stop-color="#f0a21c"/></linearGradient></defs><path d="M46 0Q50 0 50 5V50Q50 56 45 61L21 89Q17 98 11 98Q3 97 1 87L0 42Q0 14 38 1Q42 0 46 0Z" fill="url(#ch-b)"/><path d="M16 108Q12 106 15 102L47 62Q50 58 56 58H99Q108 58 107 68Q104 92 76 106Q62 112 44 111Z" fill="url(#ch-y)"/></svg></div><div><b>Lume Studio</b><small>' + (usaIA() ? "Assistente com IA · pode errar" : "Resposta na hora") + '</small></div>' +
     '<button type="button" class="chat-fechar" aria-label="Fechar conversa">×</button></header>' +
     '<div class="chat-msgs" id="chat-msgs" aria-live="polite"></div>' +
     '<div class="chat-opcoes" id="chat-opcoes"></div>' +
@@ -75,7 +75,7 @@
   function exemplos() {
     bot("Temos quatro sites de exemplo para você ver funcionando: restaurante, igreja, barbearia e manicure.", () => {
       ops.textContent = "";
-      [["Restaurante", "demos/restaurante/index.html"], ["Igreja", "demos/igreja/index.html"], ["Barbearia", "demos/barbearia.html"], ["Manicure", "demos/manicure.html"]]
+      [["Restaurante", "demos/restaurante/index.html"], ["Igreja", "demos/igreja/index.html"], ["Barbearia", "demos/barbearia/index.html"], ["Manicure", "demos/manicure/index.html"]]
         .forEach(([r, h]) => ops.appendChild(link(r, h)));
       const b = el("button", "chat-op", "Quero um assim"); b.type = "button";
       b.onclick = () => { eu("Quero um assim"); ops.textContent = ""; comecarPedido(); };
@@ -181,13 +181,21 @@
   });
 
   function abrir() {
+    if (fechando) { clearTimeout(fechando); fechando = 0; janela.classList.remove("fechando"); }
     janela.hidden = false; dica.hidden = true; botao.classList.add("aberto");
     botao.querySelector(".chat-ponto").hidden = true;
     if (!iniciou) { iniciou = true; inicio(); }
     document.documentElement.classList.add("chat-aberto");
     if (!toque) inp.focus();
   }
-  function fechar() { janela.hidden = true; botao.classList.remove("aberto"); document.documentElement.classList.remove("chat-aberto"); botao.focus(); }
+  let fechando = 0;
+  function fechar() {
+    if (janela.hidden || fechando) return;
+    botao.classList.remove("aberto"); document.documentElement.classList.remove("chat-aberto"); botao.focus();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { janela.hidden = true; return; }
+    janela.classList.add("fechando");
+    fechando = setTimeout(() => { janela.hidden = true; janela.classList.remove("fechando"); fechando = 0; }, 300);
+  }
 
   /* Celular: a janela acompanha a área visível (com o teclado aberto) */
   const vv = window.visualViewport;
@@ -195,7 +203,7 @@
     const ajustar = () => { janela.style.setProperty("--vt", vv.offsetTop + "px"); janela.style.setProperty("--vh", vv.height + "px"); };
     vv.addEventListener("resize", ajustar); vv.addEventListener("scroll", ajustar); ajustar();
   }
-  botao.addEventListener("click", () => (janela.hidden ? abrir() : fechar()));
+  botao.addEventListener("click", () => (janela.hidden || fechando ? abrir() : fechar()));
   janela.querySelector(".chat-fechar").addEventListener("click", fechar);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !janela.hidden) fechar(); });
 

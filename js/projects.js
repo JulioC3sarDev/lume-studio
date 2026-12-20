@@ -59,7 +59,7 @@ const PROJETOS = [
     icone: "barbearia",
     cor: "#c9973f",
     botao: "Ver o exemplo",
-    link: "demos/barbearia.html",
+    link: "demos/barbearia/index.html",
     previa: "barbearia",
   },
   {
@@ -70,7 +70,7 @@ const PROJETOS = [
     icone: "manicure",
     cor: "#e8478f",
     botao: "Ver o exemplo",
-    link: "demos/manicure.html",
+    link: "demos/manicure/index.html",
     previa: "manicure",
   },
 ];

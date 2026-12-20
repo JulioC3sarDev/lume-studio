@@ -4,11 +4,16 @@ const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 // Textos gerais
 // Primeira palavra do nome (Lume) em amarelo, o resto em branco
 const [primeira, ...resto] = SITE.nome.split(" ");
-$("#logo-nome").innerHTML = `<span class="lume">${esc(primeira)}</span>${resto.length ? " " + esc(resto.join(" ")) : ""}`;
+// O "L" do nome é o símbolo da logo; o resto ("ume Studio") é texto
+const comL = /^L/i.test(primeira) && primeira.length > 1;
+const simboloL = `<svg class="logo-l" viewBox="0 0 108 114" fill="none" aria-hidden="true"><defs><linearGradient id="nv-b" x1="10" y1="0" x2="40" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#dfe4f7"/></linearGradient><linearGradient id="nv-y" x1="30" y1="58" x2="90" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd23f"/><stop offset="1" stop-color="#f0a21c"/></linearGradient></defs><path d="M46 0Q50 0 50 5V50Q50 56 45 61L21 89Q17 98 11 98Q3 97 1 87L0 42Q0 14 38 1Q42 0 46 0Z" fill="url(#nv-b)"/><path d="M16 108Q12 106 15 102L47 62Q50 58 56 58H99Q108 58 107 68Q104 92 76 106Q62 112 44 111Z" fill="url(#nv-y)"/></svg>`;
+$("#logo-nome").innerHTML = comL
+  ? `${simboloL}<span class="lume">${esc(primeira.slice(1))}</span>${resto.length ? " " + esc(resto.join(" ")) : ""}`
+  : `<span class="lume">${esc(primeira)}</span>${resto.length ? " " + esc(resto.join(" ")) : ""}`;
 $("#slogan").textContent = SITE.slogan;
 $("#descricao").textContent = SITE.descricao;
 $("#copy").textContent = `© ${new Date().getFullYear()} ${SITE.nome}. Todos os direitos reservados.`;
-document.title = `${SITE.nome} | ${SITE.slogan}`;
+document.title = SITE.nome;
 
 $("#stats").innerHTML = SITE.stats
   .map((s) => `<div class="glass"><dt>${esc(s.valor)}</dt><dd>${esc(s.rotulo)}</dd></div>`)
@@ -48,10 +53,10 @@ function card(p, i) {
       <span class="num-proj" aria-hidden="true">0${i + 1}</span>
       <div class="janela" aria-hidden="true">
         <div class="janela-topo"><i></i><i></i><i></i><span>${esc(p.endereco || "seusite.com.br")}</span></div>
-        <div class="tela"><img src="previas/${esc(p.previa)}-pc.jpg" alt="" width="1280" height="800" decoding="async"></div>
+        <div class="tela"><img src="img/previas/${esc(p.previa)}-pc.jpg" alt="" width="1280" height="800" decoding="async"></div>
       </div>
       <div class="celular" aria-hidden="true">
-        <div class="tela-cel"><img src="previas/${esc(p.previa)}-cel.jpg" alt="" width="390" height="800" decoding="async"></div>
+        <div class="tela-cel"><img src="img/previas/${esc(p.previa)}-cel.jpg" alt="" width="390" height="800" decoding="async"></div>
       </div>
       <span class="ver">Abrir o exemplo ↗</span>
     </a>` : `
