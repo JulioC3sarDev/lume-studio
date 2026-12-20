@@ -15,13 +15,17 @@
   janela.setAttribute("aria-label", "Conversa com o Atlas Studio");
   janela.hidden = true;
   janela.innerHTML =
-    '<header class="chat-topo"><div class="chat-av">A</div><div><b>Atlas Studio</b><small>' + (usaIA() ? "Assistente com IA · pode errar" : "Resposta na hora") + '</small></div>' +
+    '<header class="chat-topo"><div class="chat-av" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#1a1400" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="25" stroke-width="3"/><path d="M20 45 32 18l12 27M25.5 37h13"/></svg></div><div><b>Atlas Studio</b><small>' + (usaIA() ? "Assistente com IA · pode errar" : "Resposta na hora") + '</small></div>' +
     '<button type="button" class="chat-fechar" aria-label="Fechar conversa">×</button></header>' +
     '<div class="chat-msgs" id="chat-msgs" aria-live="polite"></div>' +
     '<div class="chat-opcoes" id="chat-opcoes"></div>' +
-    '<form class="chat-form" id="chat-form"><input id="chat-in" type="text" autocomplete="off" placeholder="Escreva aqui..." aria-label="Sua mensagem"><button type="submit" aria-label="Enviar">➤</button></form>';
+    '<form class="chat-form" id="chat-form"><input id="chat-in" type="text" autocomplete="off" placeholder="Escreva sua mensagem" maxlength="400" aria-label="Sua mensagem"><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>';
 
-  document.body.append(botao, janela);
+  const dica = el("div", "chat-dica", "Posso ajudar? 👋"); dica.hidden = true; dica.setAttribute("aria-hidden", "true");
+  document.body.append(botao, dica, janela);
+  // convite discreto, uma vez por visita, só se a conversa ainda não foi aberta
+  let dicaVista = false; try { dicaVista = sessionStorage.getItem("chat-dica") === "1"; } catch (e) {}
+  if (!dicaVista) setTimeout(() => { if (janela.hidden) { dica.hidden = false; try { sessionStorage.setItem("chat-dica", "1"); } catch (e) {} setTimeout(() => (dica.hidden = true), 7000); } }, 6000);
   const msgs = janela.querySelector("#chat-msgs"), ops = janela.querySelector("#chat-opcoes"),
         form = janela.querySelector("#chat-form"), inp = janela.querySelector("#chat-in");
 
@@ -29,9 +33,12 @@
   let etapa = "inicio", iniciou = false, ocupado = false;
   const hist = []; // últimas mensagens, enviadas à IA para ela lembrar da conversa
 
-  function rolar() { msgs.scrollTop = msgs.scrollHeight; }
+  function rolar() { msgs.scrollTop = msgs.scrollHeight; requestAnimationFrame(() => { msgs.scrollTop = msgs.scrollHeight; }); }
+  // Quando os botões de resposta mudam de tamanho, a área de mensagens encolhe: mantém o fim da conversa à vista
+  if (window.ResizeObserver) new ResizeObserver(() => { msgs.scrollTop = msgs.scrollHeight; }).observe(msgs);
+  function pontos() { const d = el("div", "msg bot digitando"); d.setAttribute("aria-label", "Digitando"); d.append(el("i"), el("i"), el("i")); return d; }
   function bot(texto, depois) {
-    const digitando = el("div", "msg bot digitando", "● ● ●");
+    const digitando = pontos();
     msgs.appendChild(digitando); rolar();
     setTimeout(() => {
       digitando.remove();
@@ -42,8 +49,8 @@
   function eu(texto) { msgs.appendChild(el("div", "msg eu", texto)); rolar(); hist.push({ de: "eu", texto }); }
   function opcoes(lista) {
     ops.textContent = "";
-    lista.forEach(([rotulo, fn]) => {
-      const b = el("button", "chat-op", rotulo); b.type = "button";
+    lista.forEach(([rotulo, fn], k) => {
+      const b = el("button", "chat-op" + (k === 0 ? " chat-op--principal" : ""), rotulo); b.type = "button";
       b.onclick = () => { eu(rotulo); ops.textContent = ""; fn(rotulo); };
       ops.appendChild(b);
     });
@@ -62,12 +69,12 @@
 
   function inicio() {
     etapa = "inicio";
-    bot("Oi! 👋 Eu sou o assistente do " + SITE.nome + ". Fazemos sites para restaurantes, igrejas, barbearias e outros negócios. Como posso ajudar?" + (usaIA() ? " (Respondo com inteligência artificial; não envie senhas nem dados pessoais sensíveis.)" : ""), MENU);
+    bot("Oi! 👋 Eu sou o assistente do " + SITE.nome + ". Fazemos sites para restaurantes, igrejas, barbearias, studios de manicure e outros negócios. Como posso ajudar?" + (usaIA() ? " (Respondo com inteligência artificial; não envie senhas nem dados pessoais sensíveis.)" : ""), MENU);
   }
   function exemplos() {
-    bot("Temos três sites de exemplo para você ver funcionando: restaurante, igreja e barbearia.", () => {
+    bot("Temos quatro sites de exemplo para você ver funcionando: restaurante, igreja, barbearia e manicure.", () => {
       ops.textContent = "";
-      [["Restaurante", "demos/restaurante/index.html"], ["Igreja", "demos/igreja/index.html"], ["Barbearia", "demos/barbearia.html"]]
+      [["Restaurante", "demos/restaurante/index.html"], ["Igreja", "demos/igreja/index.html"], ["Barbearia", "demos/barbearia.html"], ["Manicure", "demos/manicure.html"]]
         .forEach(([r, h]) => ops.appendChild(link(r, h)));
       const b = el("button", "chat-op", "Quero um assim"); b.type = "button";
       b.onclick = () => { eu("Quero um assim"); ops.textContent = ""; comecarPedido(); };
@@ -104,18 +111,29 @@
   }
   function resumo() {
     etapa = "fim";
-    const texto = "Olá! Sou " + dados.nome + " (" + dados.tipo + "). Gostaria de um orçamento. Preciso de: " + dados.precisa;
-    bot("Anotado! Para finalizar, envie este resumo para a nossa equipe e respondemos o mais rápido possível:", () => {
+    const negocio = dados.tipo === "Outro" ? "Outro tipo de negócio" : dados.tipo;
+    const linhas = (neg) => [
+      "Olá, " + SITE.nome + "! 👋",
+      "Vim pelo site de vocês e gostaria de um orçamento.",
+      "",
+      neg("Nome") + ": " + dados.nome,
+      neg("Negócio") + ": " + negocio,
+      neg("O que preciso") + ": " + dados.precisa,
+      "",
+      "Podemos conversar?",
+    ].join("\n");
+    const zap = linhas((t) => "*" + t + "*"), email = linhas((t) => t);
+    bot("Anotado! Veja como a sua mensagem vai ficar:\n\n• Nome: " + dados.nome + "\n• Negócio: " + negocio + "\n• Preciso de: " + dados.precisa + "\n\nÉ só enviar para a nossa equipe, que responde o mais rápido possível.", () => {
       ops.textContent = "";
-      ops.appendChild(link("Enviar pelo WhatsApp", "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(texto), "chat-op--zap"));
-      ops.appendChild(link("Enviar por e-mail", "mailto:" + SITE.email + "?subject=" + encodeURIComponent("Orçamento: " + dados.tipo) + "&body=" + encodeURIComponent(texto)));
+      ops.appendChild(link("Enviar pelo WhatsApp", "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(zap), "chat-op--zap"));
+      ops.appendChild(link("Enviar por e-mail", "mailto:" + SITE.email + "?subject=" + encodeURIComponent("Orçamento de site: " + negocio) + "&body=" + encodeURIComponent(email)));
     });
   }
 
   /* Pergunta digitada → Gemini (pelo servidor). Se falhar, usa as respostas prontas. */
   async function perguntarIA(t) {
     ocupado = true; form.classList.add("ocupado");
-    const digitando = el("div", "msg bot digitando", "● ● ●");
+    const digitando = pontos();
     msgs.appendChild(digitando); rolar();
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
     try {
@@ -162,7 +180,7 @@
   });
 
   function abrir() {
-    janela.hidden = false; botao.classList.add("aberto");
+    janela.hidden = false; dica.hidden = true; botao.classList.add("aberto");
     botao.querySelector(".chat-ponto").hidden = true;
     if (!iniciou) { iniciou = true; inicio(); }
     inp.focus();

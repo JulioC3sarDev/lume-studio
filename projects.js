@@ -26,7 +26,7 @@ const SITE = {
   ],
 };
 
-// icone: "restaurante" | "igreja" | "barbearia"
+// icone: "restaurante" | "igreja" | "barbearia" | "manicure"
 // link: site de demonstração (abre numa nova aba)
 const PROJETOS = [
   {
@@ -34,13 +34,6 @@ const PROJETOS = [
     categoria: "Restaurantes e lanchonetes",
     descricao:
       "Seu cardápio completo no celular do cliente. Ele escolhe, monta o pedido e você recebe tudo direto, sem pagar taxa para aplicativos de terceiros.",
-    destaques: [
-      "Cardápio com fotos e opções de cada prato",
-      "Carrinho e pedido direto para o seu restaurante",
-      "Painel para você acompanhar os pedidos",
-      "Tela própria para o entregador",
-      "Abre rápido em qualquer celular",
-    ],
     icone: "restaurante",
     cor: "#ffc60a",
     botao: "Ver o exemplo",
@@ -51,13 +44,6 @@ const PROJETOS = [
     categoria: "Igrejas e comunidades",
     descricao:
       "Um site rápido, que abre até em celular simples e com internet fraca. A comunidade acompanha os cultos, vê as novidades e tem uma área só para os membros.",
-    destaques: [
-      "Cultos ao vivo, vídeos e novidades num só lugar",
-      "Área do membro com agenda e avisos",
-      "Escalas de voluntários e grupos da igreja",
-      "Conversa entre os membros",
-      "Leve e rápido no celular",
-    ],
     icone: "igreja",
     cor: "#ff9800",
     botao: "Ver o exemplo",
@@ -68,16 +54,19 @@ const PROJETOS = [
     categoria: "Barbearias e salões",
     descricao:
       "Seus serviços, preços e barbeiros num site elegante. O cliente escolhe o horário em poucos toques e o pedido chega direto no seu WhatsApp.",
-    destaques: [
-      "Lista de serviços com preços claros",
-      "Agendamento de horário pelo celular",
-      "Apresentação da equipe de barbeiros",
-      "Galeria com os seus melhores cortes",
-      "Endereço, horários e botão de WhatsApp",
-    ],
     icone: "barbearia",
-    cor: "#d4a24c",
+    cor: "#c9973f",
     botao: "Ver o exemplo",
     link: "demos/barbearia.html",
+  },
+  {
+    titulo: "Site para o seu studio de manicure",
+    categoria: "Manicure e estética",
+    descricao:
+      "Um site bonito para mostrar seu trabalho. A cliente escolhe a cor do esmalte, vê como fica e reserva o horário em poucos toques.",
+    icone: "manicure",
+    cor: "#e8478f",
+    botao: "Ver o exemplo",
+    link: "demos/manicure.html",
   },
 ];
