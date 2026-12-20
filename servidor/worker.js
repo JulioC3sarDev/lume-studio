@@ -4,7 +4,9 @@
    Variáveis do Worker (painel da Cloudflare → Settings → Variables):
      GEMINI_API_KEY  (Secret)  sua chave do Google AI Studio
      ORIGEM          (texto)   endereço do seu site, ex.: https://lumestudio.com.br
-     MODELO          (texto, opcional)  padrão: gemini-3.5-flash-lite */
+     MODELO          (texto, opcional)  padrão: gemini-3.5-flash-lite
+     LIMITADOR       (Rate Limiting binding, opcional) limite de pedidos feito pela Cloudflare; ver servidor/SEGURANCA.md
+     DEPURAR         (texto, opcional)  qualquer valor: devolve o motivo do erro do Google (deixe vazio no dia a dia) */
 
 const INSTRUCOES = `Você é o assistente virtual do Lume Studio, um estúdio que cria sites sob medida para restaurantes, igrejas, barbearias, studios de manicure e outros negócios. Atende todo o Brasil, à distância (WhatsApp e videochamada).
 
@@ -25,24 +27,61 @@ Responda SEMPRE em JSON com:
 
 const ACOES = ["pedir_orcamento", "falar_com_pessoa", "ver_exemplos", "nenhuma"];
 
+// Limite de uso por visitante. A contagem fica no cache da Cloudflare, que as instâncias do Worker
+// de uma mesma região compartilham. É aproximada (não é à prova de rajadas simultâneas);
+// a proteção mais firme é o LIMITADOR da Cloudflare.
+const JANELA_S = 60;
+const MAX_POR_JANELA = 12;
+const MAX_CORPO = 8000; // bytes
+async function passouDoLimite(chave) {
+  if (typeof caches === "undefined") return false;
+  const minuto = Math.floor(Date.now() / (JANELA_S * 1000));
+  const url = `https://limite.interno/${encodeURIComponent(chave)}/${minuto}`;
+  try {
+    const cache = caches.default;
+    const achou = await cache.match(url);
+    const n = achou ? parseInt(await achou.text(), 10) || 0 : 0;
+    await cache.put(url, new Response(String(n + 1), { headers: { "Cache-Control": `max-age=${JANELA_S}` } }));
+    return n + 1 > MAX_POR_JANELA;
+  } catch { return false; }
+}
+
 export default {
   async fetch(req, env) {
     const cors = {
-      "Access-Control-Allow-Origin": env.ORIGEM || "*",
+      "Access-Control-Allow-Origin": env.ORIGEM || "null",
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Max-Age": "600",
       "Vary": "Origin",
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "no-store",
     };
     const json = (obj, status = 200) =>
       new Response(JSON.stringify(obj), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (req.method !== "POST") return json({ erro: "método" }, 405);
-    if (env.ORIGEM && req.headers.get("Origin") !== env.ORIGEM) return json({ erro: "origem" }, 403);
+    // Sem ORIGEM configurada o Worker recusa tudo (nunca fica aberto para qualquer site)
+    if (!env.ORIGEM) return json({ erro: "sem origem" }, 500);
+    if (req.headers.get("Origin") !== env.ORIGEM) return json({ erro: "origem" }, 403);
     if (!env.GEMINI_API_KEY) return json({ erro: "sem chave" }, 500);
+    if (!(req.headers.get("Content-Type") || "").includes("application/json")) return json({ erro: "tipo" }, 415);
+
+    // limite de pedidos por visitante
+    const quem = req.headers.get("CF-Connecting-IP") || "?";
+    if (env.LIMITADOR) {
+      try { const { success } = await env.LIMITADOR.limit({ key: quem }); if (!success) return json({ erro: "muitos" }, 429); } catch {}
+    }
+    if (await passouDoLimite(quem)) return json({ erro: "muitos" }, 429);
 
     let corpo;
-    try { corpo = await req.json(); } catch { return json({ erro: "json" }, 400); }
+    try {
+      const texto = await req.text();
+      if (texto.length > MAX_CORPO) return json({ erro: "grande" }, 413);
+      corpo = JSON.parse(texto);
+    } catch { return json({ erro: "json" }, 400); }
+    if (!corpo || typeof corpo !== "object") return json({ erro: "json" }, 400);
 
     // só aceita as últimas 10 mensagens, cada uma com até 500 letras
     const msgs = (Array.isArray(corpo.mensagens) ? corpo.mensagens : [])
@@ -72,6 +111,7 @@ export default {
     });
     if (!r.ok) {
       // devolve o motivo que o Google informou (não contém a chave), para facilitar o diagnóstico
+      if (!env.DEPURAR) return json({ erro: "ia" }, 502);
       let motivo = "";
       try { motivo = ((await r.json()).error || {}).message || ""; } catch {}
       return json({ erro: "ia", status: r.status, motivo: motivo.slice(0, 200) }, 502);

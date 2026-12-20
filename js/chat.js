@@ -98,7 +98,7 @@
   }
   function perguntarTelefone() {
     etapa = "telefone";
-    bot("Quer deixar um WhatsApp ou telefone para a gente te responder? É opcional.", () => {
+    bot("Quer deixar um WhatsApp ou telefone para a gente te responder? É opcional e usamos só para responder ao seu pedido.", () => {
       opcoes([["Pular", perguntarEmail]]);
       if (!toque) inp.focus();
     });

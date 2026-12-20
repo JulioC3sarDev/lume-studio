@@ -15,12 +15,38 @@
   Se mudar este código depois: Implantar > Gerenciar implantações > lápis (editar) > Versão: Nova versão > Implantar.
   O endereço /exec continua o mesmo.
 */
+// Proteção contra abuso: o endereço deste programa é público, então limitamos quantos pedidos entram.
+var LIMITE_10MIN = 12;   // pedidos a cada 10 minutos, no total
+var LIMITE_6H = 40;      // pedidos a cada 6 horas, no total
+
+function dentroDoLimite() {
+  var trava = LockService.getScriptLock();
+  trava.waitLock(5000);
+  try {
+    var cache = CacheService.getScriptCache(), agora = Date.now();
+    var chaves = [
+      ["j" + Math.floor(agora / 600000), 600, LIMITE_10MIN],
+      ["h" + Math.floor(agora / 21600000), 21600, LIMITE_6H],
+    ];
+    for (var i = 0; i < chaves.length; i++) {
+      if (Number(cache.get(chaves[i][0]) || 0) >= chaves[i][2]) return false;
+    }
+    for (var k = 0; k < chaves.length; k++) {
+      cache.put(chaves[k][0], String(Number(cache.get(chaves[k][0]) || 0) + 1), chaves[k][1]);
+    }
+    return true;
+  } finally { trava.releaseLock(); }
+}
+
 function doPost(e) {
   var dados = {};
   try { dados = JSON.parse(e.postData.contents); } catch (erro) {}
-  var assunto = String(dados._subject || "Pedido pelo site").slice(0, 150);
+  var assunto = String(dados._subject || "Pedido pelo site").replace(/[\r\n]+/g, " ").slice(0, 150);
   var corpo = String(dados.message || "").slice(0, 3000);
-  if (!corpo) return resposta({ ok: false });
+  if (!corpo || !dados.cliente || !dados.negocio) return resposta({ ok: false });
+  // lixo comum de robô: muitos links no texto
+  if ((corpo.match(/https?:\/\//g) || []).length > 2) return resposta({ ok: false });
+  if (!dentroDoLimite()) return resposta({ ok: false });
   // só envia para o dono da conta: ninguém consegue usar isto para mandar e-mail a outras pessoas
   var resp = String(dados.email || "").trim();
   var opcoes = {

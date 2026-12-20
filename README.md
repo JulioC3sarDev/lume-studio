@@ -26,3 +26,4 @@ servidor/             Servidor do chat com IA (Cloudflare) e o passo a passo par
 - **Adicionar um exemplo novo:** crie a pasta em `demos/`, tire uma foto no tamanho de computador (1280 px) e outra de celular (390 px), salve em `img/previas/` como `nome-pc.jpg` e `nome-cel.jpg`, e acrescente o projeto em `js/projects.js`.
 - **Ligar a IA do chat:** veja `servidor/COMO-ATIVAR.md`.
 - **Publicar:** envie as mudanças para o GitHub; o site se atualiza em cerca de um minuto.
+- **Segurança:** veja `servidor/SEGURANCA.md` (contas, repositório e servidores) e `privacidade.html` (página de privacidade do site).
