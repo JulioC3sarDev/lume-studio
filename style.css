@@ -8,7 +8,7 @@
   --glass-strong: rgba(255, 255, 255, .14);
   --edge: rgba(255, 255, 255, .28);
   --radius: 28px;
-  --blur: blur(22px) saturate(180%);
+  --blur: blur(16px) saturate(165%);
 }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
@@ -101,7 +101,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* Hero */
-.hero { padding: clamp(70px, 11vw, 140px) 24px 40px; max-width: 1100px; margin: auto; }
+.hero { padding: clamp(36px, 5vw, 64px) 24px 40px; max-width: 1100px; margin: auto; }
 .eyebrow {
   display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: .78rem; font-weight: 600;
   letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px;
@@ -228,8 +228,8 @@ a.vitrine { display: block; min-height: 430px; padding: 64px 0 0 7%; color: inhe
   .glass, .btn-ghost { background: rgba(30, 32, 44, .92); }
 }
 @media (max-width: 700px) { .blob { filter: blur(60px); } .orb { display: none; } .grade { background-size: 44px 44px; } }
-/* Pouca transparência / mais contraste: troca o vidro por fundo firme */
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+/* Mais contraste: troca o vidro por fundo firme (o vidro fica igual em todos os aparelhos) */
+@media (prefers-contrast: more) {
   .glass, .btn-ghost, .chat { background: rgba(10, 20, 40, .96); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .glass { border-color: rgba(255,255,255,.5); }
   :root { --muted: rgba(245, 246, 251, .92); }
@@ -415,7 +415,7 @@ a, button, .chip, .chat-op { -webkit-tap-highlight-color: transparent; touch-act
 
   .nav { top: 10px; margin-top: 10px; width: calc(100% - 20px); }
 
-  .hero { padding: 52px 20px 24px; }
+  .hero { padding: 32px 20px 24px; }
   .hero h1 { font-size: clamp(2.3rem, 11.5vw, 3rem); }
   .lead { margin: 20px 0 28px; }
   .hero-cta { flex-direction: column; }
@@ -488,3 +488,21 @@ a, button, .chip, .chat-op { -webkit-tap-highlight-color: transparent; touch-act
 
 /* Nome na barra: "Lume" em amarelo */
 .logo .lume { color: var(--accent); background: linear-gradient(180deg, #fff3b0 0%, #ffc60a 55%, #ff9f0a 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* ===== Desempenho ===== */
+/* fundo parado e leve: luzes em degradê (sem desfoque pesado), sem granulado e sem brilho do mouse */
+.bg .blob { filter: none; mix-blend-mode: normal; will-change: auto; animation: none; opacity: var(--bo, .8); background: radial-gradient(closest-side, var(--bc), transparent); }
+.orb { animation: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.grao, .luz { display: none; }
+@media (min-width: 701px) {
+  .b1 { --bc: #1d4ed8; width: 80vw; height: 80vw; left: -26vw; top: -26vw; }
+  .b2 { --bc: #0e7490; width: 74vw; height: 74vw; right: -24vw; top: 6vh; }
+  .b3 { --bc: #1e3a8a; width: 70vw; height: 70vw; left: 10vw; bottom: -34vw; }
+  .b4 { --bc: #38bdf8; --bo: .3; width: 50vw; height: 50vw; right: 14vw; top: -18vw; }
+}
+@keyframes entra { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.glass::before { mix-blend-mode: normal; opacity: .5; }
+
+/* "O que fazemos": título e cartões centralizados */
+#servicos .section-head { justify-content: center; text-align: center; }
+#servicos .service { text-align: center; }

@@ -48,10 +48,10 @@ function card(p, i) {
       <span class="num-proj" aria-hidden="true">0${i + 1}</span>
       <div class="janela" aria-hidden="true">
         <div class="janela-topo"><i></i><i></i><i></i><span>${esc(p.endereco || "seusite.com.br")}</span></div>
-        <div class="tela"><iframe src="${esc(p.link)}" title="" loading="lazy" tabindex="-1" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe></div>
+        <div class="tela"><iframe data-src="${esc(p.link)}" title="" tabindex="-1" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe></div>
       </div>
       <div class="celular" aria-hidden="true">
-        <div class="tela-cel"><iframe src="${esc(p.link)}" title="" loading="lazy" tabindex="-1" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe></div>
+        <div class="tela-cel"><iframe data-src="${esc(p.link)}" title="" tabindex="-1" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe></div>
       </div>
       <span class="ver">Abrir o exemplo ↗</span>
     </a>` : `
@@ -79,17 +79,6 @@ document.querySelectorAll(".tela").forEach((el) => molduras.push([el, 1280]));
 document.querySelectorAll(".tela-cel").forEach((el) => molduras.push([el, 390]));
 const obs = new ResizeObserver(() => molduras.forEach(([el, base]) => ajustar(el, base)));
 molduras.forEach(([el]) => obs.observe(el));
-
-// Brilho do fundo acompanha o mouse (só onde existe mouse)
-if (matchMedia("(hover: hover)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const luz = document.querySelector(".bg");
-  let raf = 0, px = 50, py = 30;
-  addEventListener("pointermove", (e) => {
-    px = (e.clientX / innerWidth) * 100; py = (e.clientY / innerHeight) * 100;
-    if (!raf) raf = requestAnimationFrame(() => { luz.style.setProperty("--mx", px + "%"); luz.style.setProperty("--my", py + "%"); raf = 0; });
-  }, { passive: true });
-}
-
 
 // Movimento: a barra do topo ganha corpo ao rolar e os exemplos inclinam na direção do mouse
 (function () {
@@ -121,8 +110,17 @@ if (matchMedia("(hover: hover)").matches && !matchMedia("(prefers-reduced-motion
   });
 })();
 
-// Esconde de vez a barra de rolagem de dentro das prévias (os exemplos têm o mesmo endereço do portfólio)
-document.querySelectorAll(".vitrine iframe").forEach((f) => {
-  const esconder = () => { try { const d = f.contentDocument.documentElement; d.style.overflow = "hidden"; d.style.scrollbarWidth = "none"; } catch (e) {} };
-  f.addEventListener("load", esconder); esconder();
-});
+// Prévias dos exemplos: só carregam perto da tela e descarregam quando ficam longe (o site fica leve)
+(function () {
+  const quadros = document.querySelectorAll(".vitrine iframe");
+  const esconder = (f) => { try { const d = f.contentDocument.documentElement; d.style.overflow = "hidden"; d.style.scrollbarWidth = "none"; } catch (e) {} };
+  quadros.forEach((f) => f.addEventListener("load", () => { if (f.getAttribute("src")) esconder(f); }));
+  if (!("IntersectionObserver" in window)) { quadros.forEach((f) => f.setAttribute("src", f.dataset.src)); return; }
+  const io = new IntersectionObserver((lista) => {
+    lista.forEach(({ target: f, isIntersecting }) => {
+      if (isIntersecting) { if (!f.getAttribute("src")) f.setAttribute("src", f.dataset.src); }
+      else if (f.getAttribute("src")) f.removeAttribute("src");
+    });
+  }, { rootMargin: "300px 0px" });
+  quadros.forEach((f) => io.observe(f));
+})();
