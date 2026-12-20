@@ -426,15 +426,14 @@ a, button, .chip, .chat-op { -webkit-tap-highlight-color: transparent; touch-act
   .section { padding: 48px 14px; }
   .section-head { margin-bottom: 22px; padding: 0 6px; }
 
-  /* Exemplos: só o celular, grande, saindo por baixo do quadro (uma página carregada por projeto, não duas) */
+  /* Exemplos: o mesmo conjunto do computador (janela + celular), em tamanho menor */
   .grid { gap: 22px; }
   .projeto { padding: 10px; gap: 6px; }
-  a.vitrine, .vitrine { min-height: 370px; padding: 0; border-radius: 20px; }
+  a.vitrine { min-height: 330px; padding: 54px 0 0 6%; border-radius: 20px; }
   .num-proj { top: 10px; left: 16px; font-size: 4rem; }
-  .janela { display: none; }
-  .celular, .projeto.inverso .celular { left: 0; right: 0; margin: 0 auto; bottom: -70px; width: 58%; min-width: 0; padding: 6px; border-radius: 30px; }
-  .tela-cel { border-radius: 24px; }
-  .ver { display: none; } /* o botão "Ver o exemplo" logo abaixo já faz isso */
+  .janela { width: 88%; }
+  .celular, .projeto.inverso .celular { width: 31%; right: 5%; bottom: 7%; }
+  .projeto.inverso .celular { right: auto; left: 5%; }
   .info { padding: 18px 12px 12px; gap: 12px; }
   .projeto h3 { font-size: 1.7rem; }
   .desc { font-size: 1rem; }
@@ -486,3 +485,6 @@ a, button, .chip, .chat-op { -webkit-tap-highlight-color: transparent; touch-act
 }
 @media (max-width: 360px) { .nav { padding-left: 16px; } .logo { font-size: 1.1rem; } .nav-cta { padding: 12px 12px; } }
 @media (prefers-reduced-motion: reduce) { .nav.aberto nav { animation: none; } }
+
+/* Nome na barra: "Lume" em amarelo */
+.logo .lume { color: var(--accent); background: linear-gradient(180deg, #fff3b0 0%, #ffc60a 55%, #ff9f0a 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }

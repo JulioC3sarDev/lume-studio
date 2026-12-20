@@ -2,7 +2,9 @@ const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // Textos gerais
-$("#logo-nome").textContent = SITE.nome;
+// Primeira palavra do nome (Lume) em amarelo, o resto em branco
+const [primeira, ...resto] = SITE.nome.split(" ");
+$("#logo-nome").innerHTML = `<span class="lume">${esc(primeira)}</span>${resto.length ? " " + esc(resto.join(" ")) : ""}`;
 $("#slogan").textContent = SITE.slogan;
 $("#descricao").textContent = SITE.descricao;
 $("#copy").textContent = `© ${new Date().getFullYear()} ${SITE.nome}. Todos os direitos reservados.`;
