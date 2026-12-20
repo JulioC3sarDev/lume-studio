@@ -509,3 +509,12 @@ a, button, .chip, .chat-op { -webkit-tap-highlight-color: transparent; touch-act
 
 /* Prévias dos exemplos: fotos das próprias páginas (leves, nunca piscam ao rolar) */
 .tela img, .tela-cel img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+
+/* Cartões grandes sem desfoque do fundo: o desfoque neles causava falhas de desenho (retângulos escuros) ao rolar.
+   O fundo atrás é um degradê suave, então o visual quase não muda. */
+.projeto.glass, .cta.glass {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.04)), rgba(8, 18, 40, .6);
+}
+.projeto .btn-ghost, .cta .btn-ghost, .projeto .eyebrow { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.projeto .btn-ghost, .cta .btn-ghost { background: rgba(255,255,255,.12); }
