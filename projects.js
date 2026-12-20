@@ -38,6 +38,7 @@ const PROJETOS = [
     cor: "#ffc60a",
     botao: "Ver o exemplo",
     link: "demos/restaurante/index.html",
+    previa: "restaurante",
   },
   {
     titulo: "Site para a sua igreja",
@@ -48,6 +49,7 @@ const PROJETOS = [
     cor: "#ff9800",
     botao: "Ver o exemplo",
     link: "demos/igreja/index.html",
+    previa: "igreja",
   },
   {
     titulo: "Site para a sua barbearia",
@@ -58,6 +60,7 @@ const PROJETOS = [
     cor: "#c9973f",
     botao: "Ver o exemplo",
     link: "demos/barbearia.html",
+    previa: "barbearia",
   },
   {
     titulo: "Site para o seu studio de manicure",
@@ -68,5 +71,6 @@ const PROJETOS = [
     cor: "#e8478f",
     botao: "Ver o exemplo",
     link: "demos/manicure.html",
+    previa: "manicure",
   },
 ];

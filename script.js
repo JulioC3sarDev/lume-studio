@@ -48,10 +48,10 @@ function card(p, i) {
       <span class="num-proj" aria-hidden="true">0${i + 1}</span>
       <div class="janela" aria-hidden="true">
         <div class="janela-topo"><i></i><i></i><i></i><span>${esc(p.endereco || "seusite.com.br")}</span></div>
-        <div class="tela"><iframe data-src="${esc(p.link)}" title="" tabindex="-1" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe></div>
+        <div class="tela"><img src="previas/${esc(p.previa)}-pc.jpg" alt="" width="1280" height="800" decoding="async"></div>
       </div>
       <div class="celular" aria-hidden="true">
-        <div class="tela-cel"><iframe data-src="${esc(p.link)}" title="" tabindex="-1" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe></div>
+        <div class="tela-cel"><img src="previas/${esc(p.previa)}-cel.jpg" alt="" width="390" height="800" decoding="async"></div>
       </div>
       <span class="ver">Abrir o exemplo ↗</span>
     </a>` : `
@@ -68,17 +68,7 @@ function card(p, i) {
   </article>`;
 }
 
-// As prévias são os próprios exemplos; a abertura do restaurante não deve cobrir a prévia
-try { sessionStorage.setItem("casa-intro", "1"); } catch (e) {}
 $("#grid").innerHTML = PROJETOS.map(card).join("");
-
-// Encolhe cada exemplo para caber na moldura (computador 1280 px, celular 390 px de largura)
-const ajustar = (el, base) => { const k = el.clientWidth / base; el.firstElementChild.style.transform = `scale(${k})`; el.style.setProperty("--h", `${el.firstElementChild.offsetHeight * k}px`); };
-const molduras = [];
-document.querySelectorAll(".tela").forEach((el) => molduras.push([el, 1280]));
-document.querySelectorAll(".tela-cel").forEach((el) => molduras.push([el, 390]));
-const obs = new ResizeObserver(() => molduras.forEach(([el, base]) => ajustar(el, base)));
-molduras.forEach(([el]) => obs.observe(el));
 
 // Movimento: a barra do topo ganha corpo ao rolar e os exemplos inclinam na direção do mouse
 (function () {
@@ -108,19 +98,4 @@ molduras.forEach(([el]) => obs.observe(el));
     });
     v.addEventListener("pointerleave", () => { card.style.setProperty("--ry", 0); card.style.setProperty("--rx", 0); });
   });
-})();
-
-// Prévias dos exemplos: só carregam perto da tela e descarregam quando ficam longe (o site fica leve)
-(function () {
-  const quadros = document.querySelectorAll(".vitrine iframe");
-  const esconder = (f) => { try { const d = f.contentDocument.documentElement; d.style.overflow = "hidden"; d.style.scrollbarWidth = "none"; } catch (e) {} };
-  quadros.forEach((f) => f.addEventListener("load", () => { if (f.getAttribute("src")) esconder(f); }));
-  if (!("IntersectionObserver" in window)) { quadros.forEach((f) => f.setAttribute("src", f.dataset.src)); return; }
-  const io = new IntersectionObserver((lista) => {
-    lista.forEach(({ target: f, isIntersecting }) => {
-      if (isIntersecting) { if (!f.getAttribute("src")) f.setAttribute("src", f.dataset.src); }
-      else if (f.getAttribute("src")) f.removeAttribute("src");
-    });
-  }, { rootMargin: "300px 0px" });
-  quadros.forEach((f) => io.observe(f));
 })();

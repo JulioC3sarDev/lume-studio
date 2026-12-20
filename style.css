@@ -503,6 +503,9 @@ a, button, .chip, .chat-op { -webkit-tap-highlight-color: transparent; touch-act
 @keyframes entra { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 .glass::before { mix-blend-mode: normal; opacity: .5; }
 
-/* "O que fazemos": título e cartões centralizados */
-#servicos .section-head { justify-content: center; text-align: center; }
-#servicos .service { text-align: center; }
+/* "O que fazemos": título e cartões no meio, com o mesmo espaço do cartão de cima e do de baixo (120 px no computador, 72 px no celular) */
+#servicos { padding-top: 48px; padding-bottom: 90px; }
+@media (max-width: 600px) { #servicos { padding-top: 24px; padding-bottom: 62px; } }
+
+/* Prévias dos exemplos: fotos das próprias páginas (leves, nunca piscam ao rolar) */
+.tela img, .tela-cel img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; -webkit-user-drag: none; user-select: none; }
