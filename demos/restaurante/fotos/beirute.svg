@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+<defs><linearGradient id="fundo" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#fff4c9"/><stop offset="1" stop-color="#ffe08a"/></linearGradient>
+<linearGradient id="pao" x1="0" y1="90" x2="0" y2="170" gradientUnits="userSpaceOnUse"><stop stop-color="#f6c06a"/><stop offset="1" stop-color="#d98a3b"/></linearGradient>
+<linearGradient id="pao2" x1="0" y1="212" x2="0" y2="244" gradientUnits="userSpaceOnUse"><stop stop-color="#e8aa55"/><stop offset="1" stop-color="#cf8030"/></linearGradient>
+<linearGradient id="carne" x1="0" y1="188" x2="0" y2="216" gradientUnits="userSpaceOnUse"><stop stop-color="#7a4528"/><stop offset="1" stop-color="#4a2814"/></linearGradient>
+<linearGradient id="dourado" x1="0" y1="0" x2="0" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#f3b44c"/><stop offset="1" stop-color="#cf7f25"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#fundo)"/>
+<ellipse cx="200" cy="262" rx="120" ry="13" fill="#000" fill-opacity=".13"/>
+<path d="M84 232Q84 120 200 112Q316 120 316 232Z" fill="#e8b062"/>
+<path d="M84 232Q84 120 200 112Q316 120 316 232" stroke="#c98b3b" stroke-width="5"/>
+<path d="M104 228Q106 142 200 134Q294 142 296 228Z" fill="#fbe3b1"/>
+<path d="M110 210Q128 184 150 206T194 204T238 206T290 208V232H110Z" fill="#6dc24b"/>
+<circle cx="140" cy="196" r="17" fill="#e24a37"/><circle cx="140" cy="196" r="9" fill="#f26b58"/><circle cx="190" cy="196" r="17" fill="#e24a37"/><circle cx="190" cy="196" r="9" fill="#f26b58"/><circle cx="240" cy="196" r="17" fill="#e24a37"/><circle cx="240" cy="196" r="9" fill="#f26b58"/><path d="M118 178q22-14 44 0t44 0t44 0t30 0" stroke="#7a4528" stroke-width="16" stroke-linecap="round"/>
+<path d="M128 160q40-16 80-4" stroke="#fff" stroke-opacity=".7" stroke-width="7" stroke-linecap="round"/>
+
+</svg>

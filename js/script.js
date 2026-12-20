@@ -27,6 +27,9 @@ $("#servicos-lista").innerHTML = SITE.servicos
 const msg = encodeURIComponent("Olá, " + SITE.nome + "! Vi o portfólio de vocês e gostaria de um orçamento para o meu site. Podemos conversar?");
 $("#btn-whats").href = `https://wa.me/${SITE.whatsapp}?text=${msg}`;
 $("#btn-email").href = `mailto:${SITE.email}?subject=Orçamento`;
+if (!matchMedia("(hover: none)").matches) { // computador: abre o Gmail (mailto não funciona sem programa de e-mail)
+  const e = $("#btn-email"); e.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SITE.email)}&su=Or%C3%A7amento`; e.target = "_blank"; e.rel = "noopener";
+}
 $("#social").innerHTML = [["Instagram", SITE.instagram], ["GitHub", SITE.github], ["LinkedIn", SITE.linkedin]]
   .filter(([, url]) => url)
   .map(([nome, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${nome}</a>`)
@@ -53,10 +56,10 @@ function card(p, i) {
       <span class="num-proj" aria-hidden="true">0${i + 1}</span>
       <div class="janela" aria-hidden="true">
         <div class="janela-topo"><i></i><i></i><i></i><span>${esc(p.endereco || "seusite.com.br")}</span></div>
-        <div class="tela"><img src="img/previas/${esc(p.previa)}-pc.jpg" alt="" width="1280" height="800" decoding="async"></div>
+        <div class="tela"><img src="img/previas/${esc(p.previa)}-pc.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"></div>
       </div>
       <div class="celular" aria-hidden="true">
-        <div class="tela-cel"><img src="img/previas/${esc(p.previa)}-cel.jpg" alt="" width="390" height="800" decoding="async"></div>
+        <div class="tela-cel"><img src="img/previas/${esc(p.previa)}-cel.jpg" alt="" width="320" height="656" loading="lazy" decoding="async"></div>
       </div>
       <span class="ver">Abrir o exemplo ↗</span>
     </a>` : `
@@ -74,6 +77,16 @@ function card(p, i) {
 }
 
 $("#grid").innerHTML = PROJETOS.map(card).join("");
+
+// Brilho que acompanha o mouse (só com mouse e sem "menos movimento")
+if (matchMedia("(hover: hover)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const luz = document.querySelector(".bg");
+  let raf = 0, px = 50, py = 30;
+  addEventListener("pointermove", (e) => {
+    px = (e.clientX / innerWidth) * 100; py = (e.clientY / innerHeight) * 100;
+    if (!raf) raf = requestAnimationFrame(() => { luz.style.setProperty("--mx", px + "%"); luz.style.setProperty("--my", py + "%"); raf = 0; });
+  }, { passive: true });
+}
 
 // Movimento: a barra do topo ganha corpo ao rolar e os exemplos inclinam na direção do mouse
 (function () {
@@ -118,12 +131,15 @@ $("#grid").innerHTML = PROJETOS.map(card).join("");
   document.querySelectorAll(".projeto").forEach((card) => {
     const v = card.querySelector("a.vitrine");
     if (!v) return;
+    let r = null;
+    v.addEventListener("pointerenter", () => { r = v.getBoundingClientRect(); });
     v.addEventListener("pointermove", (e) => {
-      const r = v.getBoundingClientRect();
+      if (!r) r = v.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
       card.style.setProperty("--ry", (x * 10).toFixed(2));
       card.style.setProperty("--rx", (-y * 8).toFixed(2));
     });
-    v.addEventListener("pointerleave", () => { card.style.setProperty("--ry", 0); card.style.setProperty("--rx", 0); });
+    addEventListener("scroll", () => { r = null; }, { passive: true });
+    v.addEventListener("pointerleave", () => { r = null; card.style.setProperty("--ry", 0); card.style.setProperty("--rx", 0); });
   });
 })();

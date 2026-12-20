@@ -8,6 +8,7 @@ const SITE = {
   descricao:
     "Seu cliente ou membro encontra tudo pelo celular: cardápio, cultos, agenda, avisos. Nós cuidamos de tudo, do início ao fim.",
   email: "kaezajulius.jc@gmail.com",
+  emailEnvio: "https://script.google.com/macros/s/AKfycbwvDz8PVluhRn6bOSPiI2GAdwMLy-3Kwg4vfF1W3lAtOZqHwiVZqZmUaj7zNK5WR4qGAw/exec",                                                                  // endereço do script do Google que envia o pedido pelo seu Gmail sem sair do chat (veja servidor/enviar-email.gs). Vazio = abre o e-mail do cliente
   chatIA: "https://atlas-chat.kaezajulius-jc.workers.dev",                       // endereço do servidor do Gemini (veja servidor/COMO-ATIVAR.md). Vazio = respostas prontas
   whatsapp: "5581986436899",           // (81) 98643-6899
   instagram: "",

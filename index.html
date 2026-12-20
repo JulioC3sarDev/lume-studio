@@ -14,16 +14,16 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <div class="bg" aria-hidden="true">
     <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i>
     <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
     <div class="grade"></div>
     <div class="luz"></div>
-    <div class="grao"></div>
   </div>
   <div class="nav-fundo" aria-hidden="true"></div>
   <header class="nav glass" id="topo">
-    <a href="#topo" class="logo" id="logo" aria-label="Lume Studio, início"><span id="logo-nome"></span></a>
+    <a href="#topo" class="logo" id="logo" translate="no" aria-label="Lume Studio, início"><span id="logo-nome"></span></a>
     <nav id="menu" aria-label="Principal">
       <a href="#projetos"><span>Projetos</span><small>Exemplos de sites prontos</small></a>
       <a href="#servicos"><span>Serviços</span><small>O que fazemos por você</small></a>
@@ -33,7 +33,7 @@
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
   </header>
 
-  <main>
+  <main id="conteudo" tabindex="-1">
     <section class="hero">
       <p class="eyebrow glass">Sites sob medida</p>
       <h1 id="slogan"></h1>
@@ -58,6 +58,7 @@
     </section>
 
     <section id="contato" class="cta glass">
+      <span class="cat">Fale com a gente</span>
       <h2>Vamos tirar seu projeto do papel?</h2>
       <p>Conte sua ideia e respondemos com uma proposta, sem compromisso.</p>
       <div class="hero-cta">

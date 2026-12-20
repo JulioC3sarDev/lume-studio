@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+<defs><linearGradient id="fundo" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#e3f5ff"/><stop offset="1" stop-color="#bfe3fa"/></linearGradient>
+<linearGradient id="pao" x1="0" y1="90" x2="0" y2="170" gradientUnits="userSpaceOnUse"><stop stop-color="#f6c06a"/><stop offset="1" stop-color="#d98a3b"/></linearGradient>
+<linearGradient id="pao2" x1="0" y1="212" x2="0" y2="244" gradientUnits="userSpaceOnUse"><stop stop-color="#e8aa55"/><stop offset="1" stop-color="#cf8030"/></linearGradient>
+<linearGradient id="carne" x1="0" y1="188" x2="0" y2="216" gradientUnits="userSpaceOnUse"><stop stop-color="#7a4528"/><stop offset="1" stop-color="#4a2814"/></linearGradient>
+<linearGradient id="dourado" x1="0" y1="0" x2="0" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#f3b44c"/><stop offset="1" stop-color="#cf7f25"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#fundo)"/>
+<ellipse cx="200" cy="262" rx="120" ry="13" fill="#000" fill-opacity=".13"/>
+<rect x="188" y="180" width="24" height="84" rx="10" fill="#e8c98e"/><path d="M146 190V104Q146 56 200 56Q254 56 254 104V190Q254 202 242 202H158Q146 202 146 190Z" fill="#ff7aa8"/><path d="M146 150H254V190Q254 202 242 202H158Q146 202 146 190Z" fill="#ffb347"/><path d="M146 150Q170 138 200 150T254 150" stroke="#fff" stroke-opacity=".6" stroke-width="5"/><path d="M166 100Q166 76 190 72" stroke="#fff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"/><path d="M242 214q6 12 0 22q-6-10 0-22Z" fill="#ff7aa8"/>
+</svg>

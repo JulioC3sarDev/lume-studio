@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+<defs><linearGradient id="fundo" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#fff4c9"/><stop offset="1" stop-color="#ffe08a"/></linearGradient>
+<linearGradient id="pao" x1="0" y1="90" x2="0" y2="170" gradientUnits="userSpaceOnUse"><stop stop-color="#f6c06a"/><stop offset="1" stop-color="#d98a3b"/></linearGradient>
+<linearGradient id="pao2" x1="0" y1="212" x2="0" y2="244" gradientUnits="userSpaceOnUse"><stop stop-color="#e8aa55"/><stop offset="1" stop-color="#cf8030"/></linearGradient>
+<linearGradient id="carne" x1="0" y1="188" x2="0" y2="216" gradientUnits="userSpaceOnUse"><stop stop-color="#7a4528"/><stop offset="1" stop-color="#4a2814"/></linearGradient>
+<linearGradient id="dourado" x1="0" y1="0" x2="0" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#f3b44c"/><stop offset="1" stop-color="#cf7f25"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#fundo)"/>
+<ellipse cx="200" cy="262" rx="120" ry="13" fill="#000" fill-opacity=".13"/>
+<g transform="translate(0 0)"><path d="M92 217H308Q308 246 276 246H124Q92 246 92 217Z" fill="url(#pao2)"/>
+<rect x="88" y="192" width="224" height="28" rx="14" fill="url(#carne)"/>
+<rect x="96" y="172" width="208" height="14" rx="7" fill="#e24a37"/><circle cx="130" cy="179" r="3" fill="#ff8b78"/><circle cx="200" cy="179" r="3" fill="#ff8b78"/><circle cx="270" cy="179" r="3" fill="#ff8b78"/>
+<path d="M90 174Q108 158 126 172T162 172T198 172T234 172T270 172T310 174V180H90Z" fill="#6dc24b"/>
+<path d="M90 168Q90 96 200 94Q310 96 310 168Z" fill="url(#pao)"/>
+<path d="M118 120Q150 100 190 106" stroke="#fff" stroke-opacity=".45" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="150" cy="128" rx="6" ry="3" transform="rotate(-20 150 128)" fill="#fff1d0"/>
+<ellipse cx="190" cy="118" rx="6" ry="3" transform="rotate(10 190 118)" fill="#fff1d0"/>
+<ellipse cx="228" cy="130" rx="6" ry="3" transform="rotate(25 228 130)" fill="#fff1d0"/>
+<ellipse cx="170" cy="148" rx="6" ry="3" transform="rotate(-5 170 148)" fill="#fff1d0"/>
+<ellipse cx="212" cy="150" rx="6" ry="3" transform="rotate(15 212 150)" fill="#fff1d0"/>
+<ellipse cx="256" cy="150" rx="6" ry="3" transform="rotate(30 256 150)" fill="#fff1d0"/>
+<ellipse cx="128" cy="150" rx="6" ry="3" transform="rotate(-30 128 150)" fill="#fff1d0"/>
+</g>
+</svg>
