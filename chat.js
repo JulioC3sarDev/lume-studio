@@ -1,0 +1,180 @@
+/* Assistente de contato do Atlas Studio.
+   Funciona sozinho no navegador: conduz a conversa em perguntas simples e,
+   no fim, monta o resumo do pedido e envia pelo WhatsApp ou e-mail. */
+(function () {
+  const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt) n.textContent = txt; return n; };
+
+  const usaIA = () => !!(SITE.chatIA && /^https:\/\//.test(SITE.chatIA));
+  const botao = el("button", "chat-abrir glass");
+  botao.type = "button";
+  botao.setAttribute("aria-label", "Abrir conversa com o Atlas Studio");
+  botao.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><span class="chat-ponto"></span>';
+
+  const janela = el("section", "chat glass");
+  janela.setAttribute("role", "dialog");
+  janela.setAttribute("aria-label", "Conversa com o Atlas Studio");
+  janela.hidden = true;
+  janela.innerHTML =
+    '<header class="chat-topo"><div class="chat-av">A</div><div><b>Atlas Studio</b><small>' + (usaIA() ? "Assistente com IA · pode errar" : "Resposta na hora") + '</small></div>' +
+    '<button type="button" class="chat-fechar" aria-label="Fechar conversa">×</button></header>' +
+    '<div class="chat-msgs" id="chat-msgs" aria-live="polite"></div>' +
+    '<div class="chat-opcoes" id="chat-opcoes"></div>' +
+    '<form class="chat-form" id="chat-form"><input id="chat-in" type="text" autocomplete="off" placeholder="Escreva aqui..." aria-label="Sua mensagem"><button type="submit" aria-label="Enviar">➤</button></form>';
+
+  document.body.append(botao, janela);
+  const msgs = janela.querySelector("#chat-msgs"), ops = janela.querySelector("#chat-opcoes"),
+        form = janela.querySelector("#chat-form"), inp = janela.querySelector("#chat-in");
+
+  const dados = { nome: "", tipo: "", precisa: "" };
+  let etapa = "inicio", iniciou = false, ocupado = false;
+  const hist = []; // últimas mensagens, enviadas à IA para ela lembrar da conversa
+
+  function rolar() { msgs.scrollTop = msgs.scrollHeight; }
+  function bot(texto, depois) {
+    const digitando = el("div", "msg bot digitando", "● ● ●");
+    msgs.appendChild(digitando); rolar();
+    setTimeout(() => {
+      digitando.remove();
+      const m = el("div", "msg bot"); m.textContent = texto; msgs.appendChild(m); rolar(); hist.push({ de: "bot", texto });
+      if (depois) depois();
+    }, 550);
+  }
+  function eu(texto) { msgs.appendChild(el("div", "msg eu", texto)); rolar(); hist.push({ de: "eu", texto }); }
+  function opcoes(lista) {
+    ops.textContent = "";
+    lista.forEach(([rotulo, fn]) => {
+      const b = el("button", "chat-op", rotulo); b.type = "button";
+      b.onclick = () => { eu(rotulo); ops.textContent = ""; fn(rotulo); };
+      ops.appendChild(b);
+    });
+  }
+  function link(rotulo, href, extra) {
+    const a = el("a", "chat-op chat-op--forte", rotulo); a.href = href; a.target = "_blank"; a.rel = "noopener";
+    if (extra) a.classList.add(extra); return a;
+  }
+
+  const MENU = () => opcoes([
+    ["Quero um site", comecarPedido],
+    ["Ver exemplos", exemplos],
+    ["Quanto custa?", preco],
+    ["Falar com uma pessoa", humano],
+  ]);
+
+  function inicio() {
+    etapa = "inicio";
+    bot("Oi! 👋 Eu sou o assistente do " + SITE.nome + ". Fazemos sites para restaurantes, igrejas, barbearias e outros negócios. Como posso ajudar?" + (usaIA() ? " (Respondo com inteligência artificial; não envie senhas nem dados pessoais sensíveis.)" : ""), MENU);
+  }
+  function exemplos() {
+    bot("Temos três sites de exemplo para você ver funcionando: restaurante, igreja e barbearia.", () => {
+      ops.textContent = "";
+      [["Restaurante", "demos/restaurante/index.html"], ["Igreja", "demos/igreja/index.html"], ["Barbearia", "demos/barbearia.html"]]
+        .forEach(([r, h]) => ops.appendChild(link(r, h)));
+      const b = el("button", "chat-op", "Quero um assim"); b.type = "button";
+      b.onclick = () => { eu("Quero um assim"); ops.textContent = ""; comecarPedido(); };
+      ops.appendChild(b);
+    });
+  }
+  function preco() {
+    bot("Cada projeto é feito sob medida, então o valor depende do que você precisa. Conte um pouco do seu negócio e enviamos uma proposta, sem compromisso.", () =>
+      opcoes([["Pedir proposta", comecarPedido], ["Voltar", () => bot("Claro! Em que mais posso ajudar?", MENU)]]));
+  }
+  function humano() {
+    bot("Perfeito! Você pode falar direto com a gente:", () => {
+      ops.textContent = "";
+      ops.appendChild(link("Abrir WhatsApp", "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent("Olá! Vim pelo site do " + SITE.nome + "."), "chat-op--zap"));
+      ops.appendChild(link("Enviar e-mail", "mailto:" + SITE.email));
+    });
+  }
+
+  function comecarPedido() {
+    etapa = "nome";
+    bot("Ótimo! Vou fazer algumas perguntas rápidas. Qual é o seu nome?");
+    inp.focus();
+  }
+  function perguntarTipo() {
+    etapa = "tipo";
+    bot("Prazer, " + dados.nome + "! Qual é o seu tipo de negócio?", () => {
+      opcoes(["Restaurante", "Igreja", "Barbearia", "Outro"].map((t) => [t, (r) => { dados.tipo = r; perguntarNecessidade(); }]));
+    });
+  }
+  function perguntarNecessidade() {
+    etapa = "precisa";
+    bot("E o que você gostaria de ter? Por exemplo: cardápio com pedidos, agenda de horários, site com vídeos...");
+    inp.focus();
+  }
+  function resumo() {
+    etapa = "fim";
+    const texto = "Olá! Sou " + dados.nome + " (" + dados.tipo + "). Gostaria de um orçamento. Preciso de: " + dados.precisa;
+    bot("Anotado! Para finalizar, envie este resumo para a nossa equipe e respondemos o mais rápido possível:", () => {
+      ops.textContent = "";
+      ops.appendChild(link("Enviar pelo WhatsApp", "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(texto), "chat-op--zap"));
+      ops.appendChild(link("Enviar por e-mail", "mailto:" + SITE.email + "?subject=" + encodeURIComponent("Orçamento: " + dados.tipo) + "&body=" + encodeURIComponent(texto)));
+    });
+  }
+
+  /* Pergunta digitada → Gemini (pelo servidor). Se falhar, usa as respostas prontas. */
+  async function perguntarIA(t) {
+    ocupado = true; form.classList.add("ocupado");
+    const digitando = el("div", "msg bot digitando", "● ● ●");
+    msgs.appendChild(digitando); rolar();
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
+    try {
+      const r = await fetch(SITE.chatIA, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal, body: JSON.stringify({ mensagens: hist.slice(-10) }) });
+      if (!r.ok) throw new Error("ia");
+      const d = await r.json();
+      if (!d.resposta) throw new Error("vazio");
+      digitando.remove();
+      const m = el("div", "msg bot"); m.textContent = d.resposta; msgs.appendChild(m); rolar(); hist.push({ de: "bot", texto: d.resposta });
+      if (d.acao === "pedir_orcamento") opcoes([["Pedir proposta", comecarPedido], ["Voltar", () => bot("Em que mais posso ajudar?", MENU)]]);
+      else if (d.acao === "falar_com_pessoa") humano();
+      else if (d.acao === "ver_exemplos") exemplos();
+      else MENU();
+    } catch (e) {
+      digitando.remove();
+      respostaPronta(t);
+    } finally {
+      clearTimeout(timer); ocupado = false; form.classList.remove("ocupado"); inp.focus();
+    }
+  }
+  function responderLivre(t) { return usaIA() ? perguntarIA(t) : respostaPronta(t); }
+
+  /* Respostas prontas para perguntas digitadas */
+  function respostaPronta(t) {
+    const x = t.toLowerCase();
+    const tem = (...p) => p.some((w) => x.includes(w));
+    if (tem("preço", "preco", "valor", "custa", "orçamento", "orcamento")) return preco();
+    if (tem("prazo", "demora", "quanto tempo")) return bot("O prazo depende do tamanho do projeto. Na proposta já informamos a data de entrega.", () => opcoes([["Pedir proposta", comecarPedido], ["Voltar", () => bot("Em que mais posso ajudar?", MENU)]]));
+    if (tem("app", "aplicativo")) return bot("Por enquanto fazemos sites, que funcionam muito bem no celular e no computador. Aplicativos para baixar na loja ainda não fazemos.", () => opcoes([["Quero um site", comecarPedido], ["Voltar", () => bot("Em que mais posso ajudar?", MENU)]]));
+    if (tem("exemplo", "portfólio", "portfolio", "trabalhos", "projeto")) return exemplos();
+    if (tem("whats", "telefone", "contato", "falar", "humano", "pessoa", "atendente")) return humano();
+    if (tem("oi", "olá", "ola", "bom dia", "boa tarde", "boa noite")) return bot("Oi! Como posso ajudar?", MENU);
+    bot("Não tenho certeza se entendi, mas posso te ajudar com estas opções:", MENU);
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const t = inp.value.trim(); if (!t || ocupado) return;
+    inp.value = ""; eu(t); ops.textContent = "";
+    if (etapa === "nome") { dados.nome = t.slice(0, 60); perguntarTipo(); }
+    else if (etapa === "tipo") { dados.tipo = t.slice(0, 60); perguntarNecessidade(); }
+    else if (etapa === "precisa") { dados.precisa = t.slice(0, 400); resumo(); }
+    else responderLivre(t);
+  });
+
+  function abrir() {
+    janela.hidden = false; botao.classList.add("aberto");
+    botao.querySelector(".chat-ponto").hidden = true;
+    if (!iniciou) { iniciou = true; inicio(); }
+    inp.focus();
+  }
+  function fechar() { janela.hidden = true; botao.classList.remove("aberto"); botao.focus(); }
+  botao.addEventListener("click", () => (janela.hidden ? abrir() : fechar()));
+  janela.querySelector(".chat-fechar").addEventListener("click", fechar);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !janela.hidden) fechar(); });
+
+  /* os botões "Orçamento" e "Falar com a gente" também abrem a conversa */
+  document.querySelectorAll('a[href="#contato"].btn, a[href="#contato"].btn-ghost').forEach((a) => {
+    if (a.id === "btn-email" || a.id === "btn-whats") return;
+    a.addEventListener("click", (e) => { if (a.closest(".projeto, .nav, .hero")) { e.preventDefault(); abrir(); } });
+  });
+})();

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia Navalha | Site de demonstração</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0d0c;--card:#181614;--bd:#2a2622;--tx:#f3ede4;--mu:#a59d90;--ouro:#d4a24c;--ouro2:#f1d28a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
+h1,h2,h3,.marca{font-family:"Playfair Display",Georgia,serif;line-height:1.1}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:auto;padding:0 22px}
+.demo{position:fixed;z-index:60;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;padding:9px 10px 9px 18px;border-radius:999px;font:500 .82rem Inter,sans-serif;color:#fff;background:rgba(20,16,12,.8);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.25);white-space:nowrap}
+.demo a{background:#fff;color:#111;padding:6px 14px;border-radius:999px;font-weight:600}
+header{position:absolute;inset:0 0 auto;z-index:5}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:24px;padding-bottom:24px}
+.marca{font-weight:800;font-size:1.4rem;letter-spacing:.04em;color:var(--ouro2)}
+nav{display:flex;gap:26px;font-size:.9rem;color:var(--mu)}
+nav a:hover{color:var(--ouro2)}
+.btn{display:inline-block;padding:14px 28px;border-radius:4px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:.85rem;background:linear-gradient(180deg,var(--ouro2),var(--ouro));color:#1a1204;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn--linha{background:none;border:1px solid var(--ouro);color:var(--ouro2)}
+.hero{position:relative;padding:190px 0 130px;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 85% 30%,rgba(212,162,76,.28),transparent 65%),repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.015) 22px 44px),var(--bg)}
+.poste{position:absolute;right:9%;top:150px;width:64px;height:260px;border-radius:32px;border:5px solid var(--ouro);background:repeating-linear-gradient(-45deg,#c0392b 0 18px,#f3ede4 18px 36px,#2c4a8a 36px 54px);background-size:100% 108px;animation:gira 3s linear infinite;box-shadow:0 0 60px rgba(212,162,76,.4)}
+@keyframes gira{to{background-position:0 108px}}
+.etq{color:var(--ouro);letter-spacing:.3em;font-size:.75rem;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(2.8rem,8vw,5.6rem);font-weight:800;max-width:12ch}
+.hero h1 em{color:var(--ouro2)}
+.hero p.sub{color:var(--mu);font-size:1.15rem;max-width:38ch;margin:22px 0 34px}
+.acoes{display:flex;gap:14px;flex-wrap:wrap}
+.faixa{padding:90px 0}
+.faixa h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800}
+.faixa .ab{color:var(--mu);margin-top:10px;max-width:50ch}
+.servicos{margin-top:40px;border-top:1px solid var(--bd)}
+.serv{display:flex;align-items:baseline;gap:14px;padding:20px 0;border-bottom:1px solid var(--bd)}
+.serv h3{font-size:1.35rem}
+.serv small{color:var(--mu);display:block;font:400 .88rem Inter,sans-serif;margin-top:2px}
+.serv i{flex:1;border-bottom:1px dotted var(--bd);transform:translateY(-4px)}
+.serv b{color:var(--ouro2);font:700 1.3rem "Playfair Display",serif}
+.time{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:40px}
+.barb{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:26px;text-align:center}
+.barb .av{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font:800 2rem "Playfair Display",serif;color:#1a1204;background:linear-gradient(135deg,var(--ouro2),var(--ouro))}
+.barb p{color:var(--mu);font-size:.9rem}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:40px}
+.galeria div{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font-size:2.6rem;background:linear-gradient(135deg,var(--a),var(--b));border:1px solid var(--bd)}
+/* agendar */
+.agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;align-items:start}
+form{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:30px;display:grid;gap:14px}
+label{font-size:.82rem;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;display:grid;gap:6px}
+input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:4px;padding:12px;text-transform:none;letter-spacing:0}
+input:focus,select:focus{outline:2px solid var(--ouro);border-color:transparent}
+.horas{list-style:none;padding:0;margin-top:24px;display:grid;gap:10px;color:var(--mu)}
+.horas li{display:flex;justify-content:space-between;border-bottom:1px dotted var(--bd);padding-bottom:8px}
+.horas b{color:var(--tx);font-weight:500}
+footer{text-align:center;color:var(--mu);font-size:.85rem;padding:40px 22px 100px;border-top:1px solid var(--bd)}
+@media(max-width:700px){nav a:not(.btn){display:none}.poste{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">Site de demonstração <a href="../index.html#projetos">Voltar ao portfólio</a></div>
+
+<header><div class="wrap"><a class="marca" href="#">NAVALHA</a>
+<nav><a href="#servicos">Serviços</a><a href="#time">Barbeiros</a><a href="#galeria">Cortes</a><a href="#agendar" class="btn" style="padding:9px 20px;color:#1a1204">Agendar</a></nav></div></header>
+
+<section class="hero">
+  <div class="poste" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="etq">Barbearia Navalha · Desde 2015</p>
+    <h1>Corte com <em>estilo</em>, barba com respeito.</h1>
+    <p class="sub">Atendimento com hora marcada, ambiente tranquilo e aquele acabamento que você percebe no espelho.</p>
+    <div class="acoes"><a class="btn" href="#agendar">Agendar horário</a><a class="btn btn--linha" href="#servicos">Ver serviços</a></div>
+  </div>
+</section>
+
+<section class="faixa" id="servicos"><div class="wrap">
+  <h2>Serviços</h2><p class="ab">Preços claros, sem surpresa no fim.</p>
+  <div class="servicos">
+    <div class="serv"><div><h3>Corte masculino</h3><small>Tesoura ou máquina, com lavagem</small></div><i></i><b>R$ 45</b></div>
+    <div class="serv"><div><h3>Barba completa</h3><small>Toalha quente e navalha</small></div><i></i><b>R$ 35</b></div>
+    <div class="serv"><div><h3>Corte + Barba</h3><small>O combo mais pedido</small></div><i></i><b>R$ 70</b></div>
+    <div class="serv"><div><h3>Pezinho e acabamento</h3><small>Para manter em dia</small></div><i></i><b>R$ 15</b></div>
+    <div class="serv"><div><h3>Corte infantil</h3><small>Até 10 anos</small></div><i></i><b>R$ 35</b></div>
+  </div>
+</div></section>
+
+<section class="faixa" id="time" style="background:#13110f"><div class="wrap">
+  <h2>Nossos barbeiros</h2>
+  <div class="time">
+    <div class="barb"><div class="av">R</div><h3>Rafael</h3><p>Especialista em degradê</p></div>
+    <div class="barb"><div class="av">T</div><h3>Thiago</h3><p>Barba e navalha</p></div>
+    <div class="barb"><div class="av">M</div><h3>Marcos</h3><p>Cortes clássicos</p></div>
+  </div>
+</div></section>
+
+<section class="faixa" id="galeria"><div class="wrap">
+  <h2>Cortes da casa</h2>
+  <div class="galeria">
+    <div style="--a:#3a2d1c;--b:#161210">💈</div><div style="--a:#2b3340;--b:#12151a">✂️</div>
+    <div style="--a:#40281c;--b:#150e0a">🪒</div><div style="--a:#2d3a2a;--b:#10150f">💈</div>
+  </div>
+  <p class="ab" style="margin-top:14px">Aqui entram as fotos reais dos trabalhos da barbearia.</p>
+</div></section>
+
+<section class="faixa" id="agendar" style="background:#13110f"><div class="wrap agenda">
+  <div>
+    <h2>Agende seu horário</h2><p class="ab">Escolha o serviço e o dia. Confirmamos pelo WhatsApp.</p>
+    <ul class="horas"><li><b>Segunda a sexta</b><span>9h às 20h</span></li><li><b>Sábado</b><span>8h às 18h</span></li><li><b>Domingo</b><span>Fechado</span></li></ul>
+  </div>
+  <form id="f">
+    <label>Seu nome<input required placeholder="Como podemos te chamar?"></label>
+    <label>Serviço<select><option>Corte masculino</option><option>Barba completa</option><option>Corte + Barba</option><option>Corte infantil</option></select></label>
+    <label>Dia<input type="date" required></label>
+    <label>Horário<select><option>09:00</option><option>10:00</option><option>14:00</option><option>16:00</option><option>18:00</option></select></label>
+    <button class="btn" type="submit" style="border:0;cursor:pointer">Pedir horário</button>
+  </form>
+</div></section>
+
+<footer>Rua do Exemplo, 456 · Seu Bairro · Cidade/UF<br>Exemplo de site criado pelo nosso estúdio.</footer>
+<script>
+document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();alert("Na versão real, o pedido chega no WhatsApp da barbearia.");});
+</script>
+</body>
+</html>

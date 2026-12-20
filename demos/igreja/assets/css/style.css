@@ -1,0 +1,515 @@
+/* ==========================================================
+   Nova Aurora — Igreja Nova Aurora
+   Sistema visual: "a porta aberta"
+
+   O laranja da igreja (#F48333) é o sol que nasce. Em volta,
+   o índigo da madrugada e fundos claros e frios. A forma que
+   se repete é o arco de porta: o sol subindo, a porta aberta.
+   As seções são folhas empilhadas, com cantos grandes.
+
+   Para mudar a identidade, mexa só nos tokens abaixo.
+   ========================================================== */
+
+:root {
+  /* --- Cores --- */
+  --ambar:        #D96E30;  /* o laranja da igreja */
+  --ambar-meio:   #B8541D;  /* sombra do mesmo laranja */
+  --ambar-claro:  #E88245;  /* realce, para texto no escuro */
+  --aurora:       #FFE6D3;  /* tinta clara do laranja */
+  /* laranja escuro, para texto no claro */
+  --noite:        #26160B;  /* marrom escuro, só nos acentos */
+  --noite-2:      #35210F;  /* superfície no escuro */
+  /* base clara: branco */
+  /* cartões no claro */
+  /* faixa clara alternada: laranja bem suave */
+  --marfim:       #FFEFE2;  /* texto claro sobre o escuro (no lugar do branco) */
+  --mola:         cubic-bezier(.34, 1.56, .64, 1);   /* elástico: passa do ponto e assenta */
+  --suave:        cubic-bezier(.22, 1, .36, 1);      /* freia devagar */
+  /* texto no claro */
+  /* texto secundário no claro */
+  /* texto sobre o laranja */
+  --ambar-rgb:    217,110,48;
+  --claro-rgb:    255,176,122;
+  --noite-rgb:    38,22,11;
+  /* divisórias no claro */
+  --fumaca:       rgba(var(--claro-rgb),.22);/* divisórias no escuro */
+
+  /* --- Tipografia --- */
+  --display: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;  /* interface: botões, horários, etiquetas */
+  --serif:   "Brygada 1918", "Iowan Old Style", Georgia, serif;           /* títulos e versículos */
+  --corpo:   "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* --- Medidas --- */
+  --limite:       1180px;
+  --limite-texto: 62ch;
+  --goteira:      clamp(1.25rem, 5vw, 3rem);
+  
+  --curva:        24px;   /* cartões */
+  --curva-p:      14px;   /* campos, botões pequenos */
+  --raio-faixa:   clamp(1.75rem, 5vw, 3rem);
+}
+
+/* ==========================================================
+   1. Base
+   ========================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* overflow-x: clip impede rolagem lateral sem quebrar o cabeçalho fixo */
+/* scrollbar-gutter: sem isto o site pula de lado quando uma página ou aba fica mais curta que a tela e a barra some */
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; scrollbar-gutter: stable; }
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  font-family: var(--corpo);
+  font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem);
+
+}
+
+img, svg, video { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3, h4 {
+
+  margin: 0 0 .5em;
+  text-wrap: balance;
+}
+
+h4 { font-size: 1rem; font-weight: 700; letter-spacing: 0; }
+
+p { margin: 0 0 1.1em; max-width: var(--limite-texto); }
+p:last-child { margin-bottom: 0; }
+
+a { color: inherit; text-decoration-color: currentColor; text-underline-offset: .22em; text-decoration-thickness: 2px; }
+a:hover { text-decoration-color: currentColor; }
+
+ul { margin: 0 0 1.1em; padding-left: 1.1rem; }
+li { margin-bottom: .35em; }
+
+/* ==========================================================
+   2. Estrutura: folhas empilhadas
+   Cada seção sobe um pouco sobre a anterior, com os cantos
+   de cima arredondados.
+   ========================================================== */
+
+.faixa { padding: var(--respiro) 0; position: relative; }
+.faixa--noite   { background: var(--noite);   color: var(--marfim); }
+.faixa--pedra   { background: var(--pedra);   color: var(--grafite); }
+.faixa--clara   { color: var(--grafite); }
+.faixa--sol     { background: var(--ambar);   color: var(--tinta-sol); }
+
+.faixa--noite h1, .faixa--noite h2, .faixa--noite h3 { color: var(--marfim); }
+.faixa--noite a { text-decoration-color: var(--ambar-claro); }
+
+main > .faixa:not(:first-child) {
+  margin-top: calc(var(--raio-faixa) * -1);
+  padding-top: calc(var(--respiro) + var(--raio-faixa) * .5);
+  border-radius: var(--raio-faixa) var(--raio-faixa) 0 0;
+}
+
+/* Banda de título das páginas internas, com a porta de luz ao lado */
+.faixa--titulo { padding: clamp(3rem, 7vw, 5.5rem) 0 calc(var(--respiro) * .55 + var(--raio-faixa)); overflow: hidden; }
+.faixa--titulo::after {
+  content: ""; position: absolute; z-index: 0;
+  right: var(--goteira); top: clamp(2rem, 5vw, 3.5rem);
+  width: clamp(70px, 13vw, 160px); aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 0 0;
+  
+  box-shadow: 0 0 0 clamp(8px, 1.4vw, 16px) rgba(var(--ambar-rgb),.16), 0 0 70px rgba(var(--ambar-rgb),.45);
+}
+
+.interno {
+  position: relative; z-index: 1;
+  width: 100%;
+  max-width: var(--limite);
+  margin-inline: auto;
+  padding-inline: var(--goteira);
+}
+
+/* Os arcos antigos do HTML não são mais usados */
+
+/* ==========================================================
+   3. Ações
+   ========================================================== */
+
+.acao {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--display);
+  font-weight: 700; font-size: 1.05rem; line-height: 1;
+  padding: 1.05rem 1.7rem; 
+  border-radius: 999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  
+}
+.acao--sol    { background: var(--ambar); color: var(--tinta-sol); box-shadow: 0 10px 28px rgba(var(--ambar-rgb),.35); }
+.acao--sol:hover { background: var(--ambar-claro); }
+.acao--linha  { border-color: currentColor; color: inherit; background: transparent; }
+.acao--linha:hover { background: currentColor; }
+.faixa--noite .acao--linha:hover, .alvorada .acao--linha:hover { color: var(--noite); background: var(--marfim); border-color: var(--marfim); }
+.faixa--pedra .acao--linha:hover, .faixa--clara .acao--linha:hover { background: var(--grafite); color: var(--marfim); border-color: var(--grafite); }
+
+.acao--escura { background: var(--tinta-sol); color: var(--marfim); }
+.acao--escura:hover { background: var(--noite-2); transform: translateY(-2px); }
+
+.acoes { display: flex; flex-wrap: wrap; }
+
+/* Link de texto com sublinhado laranja */
+.vinculo {
+  font-family: var(--display); font-weight: 700;
+  text-decoration: underline; text-decoration-color: currentColor;
+  text-decoration-thickness: 3px; text-underline-offset: .3em;
+}
+.vinculo:hover { text-decoration-color: currentColor; }
+
+/* ==========================================================
+   4. Cabeçalho: uma pílula flutuante
+   ========================================================== */
+
+.topo {
+  position: sticky; z-index: 60;
+  width: calc(100% - 2 * var(--goteira)); 
+  margin: .75rem auto 0;
+
+  border: 1px solid rgba(var(--claro-rgb),.22);
+  border-radius: 999px;
+  
+}
+.topo__interno {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 72px; padding-inline: 1rem 1rem;
+  max-width: none; margin: 0;
+}
+.selo { display: flex; align-items: center; text-decoration: none; }
+.selo b { font-family: var(--display); display: block; line-height: 1; }
+.selo span { display: block; }
+/* a logo num selo redondo, com brilho; o nome ao lado, separado por um fio */
+.selo .marca--selo {
+  width: 54px; flex: 0 0 54px; padding: 10px 8px; box-sizing: border-box; aspect-ratio: 1;
+  border-radius: 50%; color: var(--ambar);
+
+  transition: transform .5s var(--mola), box-shadow .3s ease;
+}
+
+.selo > span[aria-hidden="true"] { margin: 0; }
+
+.abre-menu {
+  display: none; background: none; border: 0; cursor: pointer;
+  padding: .5rem; width: 44px; height: 44px;
+}
+.abre-menu i { display: block; height: 2px; background: currentColor; margin: 5px 0; transition: transform .2s ease, opacity .2s ease; }
+.abre-menu[aria-expanded="true"] i:nth-of-type(1) { transform: translateY(7px) rotate(45deg); }
+.abre-menu[aria-expanded="true"] i:nth-of-type(2) { opacity: 0; }
+.abre-menu[aria-expanded="true"] i:nth-of-type(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.menu ul { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; }
+.menu li { margin: 0; }
+.menu a {
+  position: relative;
+  font-family: var(--display); font-weight: 600; 
+  text-decoration: none; display: block;
+  border-radius: 999px; 
+  transition: background-color .25s ease, color .25s ease;
+}
+
+/* página atual: texto laranja sobre um fundo suave, sem competir com o botão "Entrar" */
+
+.menu .menu__social { display: flex; gap: .3rem; margin-left: .4rem; }
+.menu .menu__rede {
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border: 1px solid rgba(255,255,255,.2);
+}
+.menu .menu__rede:hover { background: var(--ambar); color: var(--tinta-sol); border-color: var(--ambar); }
+.menu__rede svg { width: 20px; height: 20px; }
+.menu__rede-nome { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 1100px) and (min-width: 921px) {
+  
+  .selo > span[aria-hidden="true"] { display: none; }
+}
+@media (max-width: 920px) {
+  .topo { border-radius: 32px; }
+  
+  .menu {
+    position: absolute; top: calc(100% + .5rem); left: 0; right: 0;
+    border: 1px solid rgba(var(--claro-rgb),.2);
+    border-radius: 28px; 
+    display: none;
+  }
+  .menu.aberto { display: block; }
+  .menu ul { flex-direction: column; align-items: stretch; gap: .15rem; padding: .75rem; }
+  .menu a { padding: .9rem 1.1rem; font-size: 1.1rem; }
+  .menu .menu__social { margin: .5rem 0 0; padding: .9rem .4rem .3rem; border-top: 1px solid var(--fumaca); gap: .6rem; flex-wrap: wrap; }
+  .menu .menu__rede { width: auto; height: auto; padding: .65rem 1.1rem; display: flex; gap: .55rem; align-items: center; }
+  .menu__rede-nome { position: static; width: auto; height: auto; clip: auto; }
+}
+
+/* ==========================================================
+   5. Abertura da home: o sol nascendo
+   ========================================================== */
+
+.alvorada {
+  --sol: min(88vw, 620px);
+  position: relative; overflow: hidden;
+  /* o cabeçalho flutua sobre a abertura */
+
+  padding: clamp(7rem, 14vw, 9.5rem) 0 calc(var(--sol) * .16 + 2.5rem);
+  text-align: center;
+}
+/* o sol: um disco laranja que sobe pela borda de baixo */
+
+.alvorada__brasa { display: none; }
+.alvorada .interno { position: relative; z-index: 1; }
+.alvorada h1 { margin-bottom: .35em; margin-inline: auto; }
+/* a logo saiu do topo da home; a 404 ainda usa esta classe */
+.alvorada .alvorada__marca { width: clamp(84px, 14vw, 120px); margin: 0 auto 1.6rem; color: var(--ambar); }
+.alvorada__lugar {
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(1.05rem, .95rem + .45vw, 1.3rem);
+  margin: 0 auto;
+}
+.alvorada .acoes { justify-content: center; }
+
+/* Cartão do próximo encontro, dentro da abertura, sobre o sol.
+   Vidro escuro: o brilho do sol aparece por trás. O script (main.js)
+   calcula o próximo encontro a partir da programação da semana e
+   preenche data no arco, contagem e botão de calendário. Sem
+   JavaScript, valem os textos escritos no HTML. */
+.proximo {
+  position: relative; z-index: 2; overflow: hidden; text-align: left;
+  margin: clamp(2.2rem, 5vw, 3.4rem) auto 0;
+
+  border: 1px solid rgba(var(--claro-rgb), .3);
+  border-radius: calc(var(--curva) + 8px);
+  
+  padding: clamp(1.1rem, 3vw, 1.7rem);
+  display: grid; gap: .9rem clamp(1.1rem, 3vw, 2rem); align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "arco corpo acoes";
+}
+.proximo > * { position: relative; z-index: 1; }
+
+/* A data numa porta, com o mesmo arco fino que contorna a foto dos pastores */
+.proximo__arco {
+  grid-area: arco; position: relative; width: clamp(78px, 9vw, 92px); aspect-ratio: 4 / 5; margin: 7px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding-bottom: .7rem; gap: .3rem; border-radius: 999px 999px 6px 6px;
+  text-align: center; line-height: 1;
+}
+.proximo__arco::before {
+  content: ""; position: absolute; inset: -7px -7px 0; pointer-events: none;
+  border: 1px solid rgba(var(--ambar-rgb), .6); border-bottom: 0; border-radius: 999px 999px 0 0;
+}
+.proximo__num { font: 600 clamp(2.4rem, 2rem + 1.4vw, 3rem)/.9 var(--serif); letter-spacing: -.02em; font-variant-numeric: lining-nums; }
+.proximo__mes { font: 700 .95rem/1 var(--corpo); }
+
+.proximo__corpo { grid-area: corpo; min-width: 0; }
+.proximo .proximo__selo {
+  display: inline-flex; align-items: center; gap: .55rem; margin: 0 0 .6rem;
+  font: 700 .85rem/1 var(--display); 
+  background: rgba(var(--ambar-rgb), .16); padding: .45rem .85rem; border-radius: 999px;
+}
+.proximo__ponto { width: 9px; height: 9px; border-radius: 50%; background: var(--ambar); }
+.proximo--hoje .proximo__ponto { animation: pulso 1.8s ease-out infinite; }
+@keyframes pulso {
+  0%   { box-shadow: 0 0 0 0 rgba(var(--ambar-rgb), .65); }
+  100% { box-shadow: 0 0 0 11px rgba(var(--ambar-rgb), 0); }
+}
+.proximo h2 { color: var(--marfim); font-size: clamp(1.4rem, 1.05rem + 1.4vw, 2rem); margin-bottom: .2em; }
+.proximo .proximo__hora { margin: 0; font: 500 1.08rem/1.3 var(--display); color: var(--grafite-2); }
+.proximo .proximo__hora b { font-weight: 800; color: var(--grafite); }
+
+.proximo__acoes { grid-area: acoes; display: flex; flex-direction: column; justify-content: center; gap: .6rem; }
+.proximo__acoes .acao { min-height: 44px; padding: .7rem 1.2rem; font-size: .95rem; }
+.proximo__acoes .acao--linha { color: var(--marfim); }
+.proximo__acoes .acao--linha:hover { background: var(--marfim); color: var(--noite); border-color: var(--marfim); }
+
+@media (max-width: 1023px) {
+  .proximo {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "arco corpo" "acoes acoes";
+  }
+}
+@media (max-width: 620px) { .proximo__arco { width: 72px; } }
+
+/* ==========================================================
+   6. Programação da semana
+   ========================================================== */
+
+.agenda-semana { display: grid; gap: .75rem; }
+.encontro {
+  display: grid; align-items: center; 
+  grid-template-columns: 9rem 1fr auto;
+  
+  border: 1px solid var(--fumaca); border-radius: var(--curva);
+  background: rgba(255,255,255,.04);
+}
+.encontro__dia { font-family: var(--display); font-weight: 700; font-size: 1.05rem; color: var(--ambar-claro); margin: 0; }
+.encontro__nome { font-size: 1.05rem; margin: 0; }
+.encontro__nome small { display: block; font-size: .88rem; opacity: .72; }
+.encontro__hora {
+  font-family: var(--display); font-weight: 800; margin: 0;
+  font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.4rem);
+  letter-spacing: -.045em; color: var(--marfim); line-height: 1;
+}
+@media (max-width: 640px) {
+  .encontro { grid-template-columns: 1fr auto; }
+  .encontro__dia { grid-column: 1 / -1; }
+}
+
+/* ==========================================================
+   7. Blocos de conteúdo
+   ========================================================== */
+
+.duas-colunas { display: grid; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 860px) {
+  .duas-colunas { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  
+}
+
+/* Lista em cartões: ministérios, perguntas, itens de fé */
+.lista-arco { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.lista-arco > li {
+  margin: 0;
+  background: var(--pedra-2); border-radius: var(--curva);
+  box-shadow: 0 1px 0 var(--areia), 0 8px 24px rgba(var(--noite-rgb),.05);
+  display: grid; gap: .3rem 2rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.faixa--clara .lista-arco > li { background: var(--pedra); box-shadow: none; }
+.faixa--noite .lista-arco > li { background: rgba(255,255,255,.05); box-shadow: none; border: 1px solid var(--fumaca); }
+.lista-arco h3 { margin-bottom: .15em; }
+.lista-arco h3 small { font: 500 .8em var(--corpo); letter-spacing: 0; color: var(--grafite-2); margin-left: .35em; }
+.lista-arco h3 a { text-decoration-color: currentColor; }
+.lista-arco p { color: var(--grafite-2); margin: 0; }
+.faixa--noite .lista-arco p { color: var(--marfim); opacity: .85; }
+
+@media (min-width: 760px) {
+  .lista-arco > li:has(.lista-arco__quando) { grid-template-columns: minmax(0, 1fr) 13rem; align-items: start; }
+  
+}
+
+/* Eventos: a data é uma porta */
+.evento {
+  display: grid; gap: .3rem 1.4rem; align-items: center;
+  grid-template-columns: 4.4rem minmax(0, 1fr);
+  
+  background: var(--pedra-2); border-radius: var(--curva);
+  box-shadow: 0 1px 0 var(--areia), 0 8px 24px rgba(var(--noite-rgb),.05);
+}
+.faixa--clara .evento { background: var(--pedra); box-shadow: none; }
+
+.evento h3 { margin-bottom: .15em; }
+.evento p { color: var(--grafite-2); margin: 0; }
+
+/* Destaque (missão, versículo) */
+
+
+
+
+/* Cartões de redes e ministérios em destaque */
+
+.rede {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; 
+  min-height: 250px;
+  border-radius: var(--curva);
+  background: var(--noite); color: var(--marfim);
+  text-decoration: none;
+}
+.rede::before {
+  content: ""; position: absolute; right: -4%; bottom: -26%; width: 40%; aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 0 0;
+  background: var(--rede-arco, linear-gradient(180deg, var(--ambar-claro), var(--ambar) 60%, var(--ambar-meio)));
+  box-shadow: 0 0 60px var(--rede-brilho, rgba(var(--ambar-rgb),.4));
+  transition: transform .3s ease;
+}
+.rede > * { position: relative; }
+.rede h3 { color: var(--marfim); font-size: clamp(1.6rem, 1.3rem + 1.3vw, 2.2rem); margin: 0; }
+.rede p { margin: 0; opacity: .88; max-width: min(20ch, 64%); }
+
+/* Cada rede tem a cor da sua própria identidade (tiradas dos perfis no Instagram) */
+
+/* na lista de ministérios, um pequeno arco com a cor da rede antes do nome */
+.lista-arco > li[class*="rede--"] h3::before {
+  content: ""; display: inline-block; width: .5em; height: .65em; margin-right: .5em;
+  border-radius: 999px 999px 0 0; background: var(--rede-arco);
+}
+
+/* ==========================================================
+   8. Formulários
+   ========================================================== */
+
+.forma { max-width: 580px; }
+.campo { margin-bottom: 1.25rem; }
+.campo label { display: block; font-family: var(--display); font-weight: 600; margin-bottom: .45rem; }
+.campo input, .campo select, .campo textarea {
+  width: 100%; font: inherit; color: inherit;
+  padding: .95rem 1.05rem; min-height: 52px;
+  background: var(--pedra-2);
+  border: 1.5px solid var(--areia);
+  border-radius: var(--curva-p);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.campo input:focus, .campo select:focus, .campo textarea:focus {
+  outline: none; border-color: var(--ambar); box-shadow: 0 0 0 4px rgba(var(--ambar-rgb),.22);
+}
+.faixa--noite .campo input, .faixa--noite .campo select, .faixa--noite .campo textarea {
+  background: var(--noite-2); border-color: var(--fumaca); color: var(--marfim);
+}
+.campo textarea { min-height: 150px; resize: vertical; }
+.campo__dica { font-size: .9rem; color: var(--grafite-2); margin: .35rem 0 0; }
+.faixa--noite .campo__dica { color: var(--ambar-claro); }
+.campo--marcar label { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; font-family: var(--corpo); }
+.campo--marcar input { width: auto; min-height: 0; margin-top: .35rem; accent-color: var(--ambar); }
+.recado { display: none; padding: 1rem 1.1rem; border-radius: var(--curva-p); margin-bottom: 1.25rem; }
+.recado--ok { display: block; background: var(--aurora); color: var(--tinta-sol); border: 1px solid var(--ambar); }
+
+/* ==========================================================
+   9. Dados de contato e mapa
+   ========================================================== */
+
+.dados { list-style: none; margin: 0; padding: 0; }
+.dados li { display: flex; justify-content: space-between; gap: 1.5rem; padding: .9rem 0; border-bottom: 1px solid var(--areia); margin: 0; }
+.faixa--noite .dados li { border-bottom-color: var(--fumaca); }
+.dados b { font-family: var(--display); font-weight: 600; }
+.dados span { text-align: right; }
+
+.mapa { width: 100%; height: clamp(300px, 45vw, 440px); border: 0; border-radius: var(--curva); background: var(--pedra-2); }
+
+/* ==========================================================
+   10. Rodapé
+   ========================================================== */
+
+.rodape {
+  background: var(--noite); 
+  padding: var(--respiro) 0 2rem; position: relative;
+  margin-top: calc(var(--raio-faixa) * -1);
+  border-radius: var(--raio-faixa) var(--raio-faixa) 0 0;
+}
+.rodape h4 { font-family: var(--display); }
+.rodape ul { list-style: none; margin: 0; padding: 0; }
+
+.rodape a { text-decoration: none; }
+.rodape a:hover { text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: .22em; }
+
+.rodape .marca { color: var(--ambar); }
+
+/* ==========================================================
+   11. Utilidades
+   ========================================================== */
+
+.pula-para {
+  position: absolute; left: -9999px;
+  background: var(--ambar); color: var(--tinta-sol); padding: .8rem 1.2rem;
+  font-family: var(--display); font-weight: 700; z-index: 100;
+}
+.pula-para:focus { left: var(--goteira); top: .6rem; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.abertura-do-titulo { opacity: .9; }
+
+/* A marca em vetor: declarada uma vez por página e reaproveitada com <use> */
+.marca { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 737; color: inherit; }
+.marca--selo   { width: 40px; flex: 0 0 40px; color: var(--ambar); }
+.marca--rodape { width: 64px; margin-bottom: 1rem; }
+

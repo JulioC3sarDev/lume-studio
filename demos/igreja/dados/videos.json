@@ -1,0 +1,29 @@
+{
+  "canal": "#",
+  "itens": [
+    {
+      "id": "demo1",
+      "titulo": "Domingo de celebração",
+      "texto": "Uma mensagem de esperança para a sua semana.",
+      "tag": "Cultos"
+    },
+    {
+      "id": "demo2",
+      "titulo": "Noite de louvor e adoração",
+      "texto": "Músicas e oração com toda a igreja.",
+      "tag": "Cultos"
+    },
+    {
+      "id": "demo3",
+      "titulo": "Conferência de famílias",
+      "texto": "Ensino prático para o dia a dia da casa.",
+      "tag": "Conferências"
+    },
+    {
+      "id": "demo4",
+      "titulo": "Testemunhos que inspiram",
+      "texto": "Histórias reais de fé e superação.",
+      "tag": "Cultos"
+    }
+  ]
+}

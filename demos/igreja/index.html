@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B1714">
+<!-- TROCAR: quando o site tiver endereço, escrever a URL completa (https://.../assets/img/compartilhar.jpg); o WhatsApp não lê caminho relativo -->
+<title>Igreja Nova Aurora | Site de demonstração</title>
+<meta name="description" content="Igreja Nova Aurora, em Seu Bairro, Sua Cidade. Horários dos cultos, ministérios, agenda e pedidos de oração.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b0806%27/%3E%3Ccircle cx=%2732%27 cy=%2738%27 r=%2713%27 fill=%27%23ff9800%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b0806%27/%3E%3Ccircle cx=%2732%27 cy=%2738%27 r=%2713%27 fill=%27%23ff9800%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style-2-acabamento.css">
+<link rel="stylesheet" href="assets/css/style-3-refinos.css">
+<link rel="stylesheet" href="assets/css/style-4-escuro.css">
+<link rel="stylesheet" href="assets/css/style-5-vidro.css">
+</head>
+<body>
+
+<a class="pula-para" href="#conteudo">Ir direto para o conteúdo</a>
+
+<!-- A logo em vetor, declarada uma vez e reutilizada com <use> -->
+<svg class="so-leitor" aria-hidden="true" focusable="false"><symbol id="aurora-marca" viewBox="0 0 1000 736.7"><g fill="currentColor"><circle cx="500" cy="470" r="170"/><g id="asa"><ellipse cx="240" cy="330" rx="230" ry="38" transform="rotate(-28 240 330)"/><ellipse cx="230" cy="440" rx="210" ry="34" transform="rotate(-14 230 440)"/><ellipse cx="250" cy="540" rx="180" ry="30" transform="rotate(-2 250 540)"/></g><use href="#asa" transform="translate(1000 0) scale(-1 1)"/></g></symbol></svg>
+
+<header class="topo">
+  <div class="interno topo__interno">
+    <a class="selo" href="#">
+      <svg class="marca marca--selo" aria-hidden="true"><use href="#aurora-marca"></use></svg>
+      <span class="so-leitor">Página inicial da Igreja Nova Aurora</span>
+      <span aria-hidden="true">
+        <b>Nova</b>
+        <span>Aurora</span>
+      </span>
+    </a>
+
+    <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="so-leitor">Abrir o menu</span>
+      <i></i><i></i><i></i>
+    </button>
+
+    <nav class="menu" id="menu" aria-label="Navegação principal">
+      <ul>
+          <li><a href="#">Início</a></li>
+          <li><a href="#ministerios">Ministérios</a></li>
+          <li><a href="#semana">Agenda</a></li>
+          <li><a href="#assista">Assista</a></li>
+          <li><a href="#oracao">Oração</a></li>
+          <li><a href="#contribuir">Contribua</a></li>
+          <li><a href="#oracao">Contato</a></li>
+          <li><a class="menu__cta" href="#">Entrar</a></li>
+          <li class="menu__social">
+            <a class="menu__rede" href="#" rel="noopener" aria-label="Instagram da Igreja" target="_blank" data-link="contato.instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg><span class="menu__rede-nome">Instagram</span></a>
+            <a class="menu__rede" href="#" rel="noopener" aria-label="YouTube da Igreja" target="_blank" data-link="contato.youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span class="menu__rede-nome">YouTube</span></a>
+          </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<script>/* aba atual e "Minha área" antes da primeira pintura, para o menu não pular */(function(){var p=location.pathname,a=p.indexOf("/ministerios/")>-1?"../ministerios.html":p.split("/").pop()||"index.html";document.querySelectorAll("#menu a").forEach(function(l){if(l.getAttribute("href")===a)l.setAttribute("aria-current","page")});try{var b=document.querySelector("#menu .menu__cta");if(b&&localStorage.getItem("aurora-sessao")){b.textContent="Minha área";b.href=b.getAttribute("href").replace("entrar.html","membro.html")}}catch(e){}})();</script>
+
+<main id="conteudo">
+
+  <section class="alvorada">
+    <div class="interno alvorada__grade">
+      <div class="alvorada__texto">
+      <p class="alvorada__etiqueta"><span aria-hidden="true"></span>Igreja Nova Aurora</p>
+      <h1><span class="linha"><span data-texto="index.t1">Jesus é <em>a porta</em></span></span> <span class="linha"><span data-texto="index.t2">e espera você entrar.</span></span></h1>
+      <p class="alvorada__lugar" data-texto="index.t3">Uma família chamada igreja</p>
+      <div class="alvorada__acoes">
+        <a class="acao acao--sol" href="#semana">Planeje sua visita</a>
+        <a class="alvorada__video" href="#" target="_blank" rel="noopener" data-ultima>Assistir última mensagem</a>
+      </div>
+      </div>
+      <!-- Banner atrás do título: foto genérica de uma Bíblia aberta (sem pessoas), a pedido; substituiu as fotos reais da igreja. -->
+      <div class="alvorada__foto" aria-hidden="true">
+        <img class="ativa" fetchpriority="high" src="assets/img/artes/banner-home-2000.jpg" srcset="assets/img/artes/banner-home-1200.jpg 1200w, assets/img/artes/banner-home-2000.jpg 2000w" sizes="100vw" width="2000" height="1333" alt="" decoding="async">
+      </div>
+      <div class="proximo" data-proximo>
+        <div class="proximo__arco" aria-hidden="true">
+          <b class="proximo__num" data-p-num>00</b>
+          <span class="proximo__mes" data-p-mes>mês</span>
+        </div>
+        <div class="proximo__corpo">
+          <p class="proximo__selo"><span class="proximo__ponto" aria-hidden="true"></span><span data-p-quando>Próximo encontro</span></p>
+          <h2 data-p-nome>Culto de celebração</h2>
+          <p class="proximo__hora"><span data-p-dia>Domingo</span>, às <b data-p-hora>10h30</b></p>
+        </div>
+        <div class="proximo__acoes">
+          <a class="acao acao--sol" href="#" rel="noopener" target="_blank">Como chegar</a>
+          <button class="acao acao--linha" type="button" data-p-ics hidden>Adicionar ao calendário</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa faixa--pedra" id="semana">
+    <div class="interno">
+      <h2 data-texto="index.t5">A semana na igreja</h2>
+      <p class="abertura-do-titulo" data-texto="index.t6">Todo encontro é aberto. Não precisa avisar que vem, nem ser de nenhuma igreja.</p>
+
+      <div class="agenda-semana" style="margin-top:2.5rem">
+        <div class="encontro" data-dia="0">
+          <p class="encontro__dia">Domingo</p>
+          <p class="encontro__nome">Culto de celebração <small>Manhã</small></p>
+          <p class="encontro__hora">10h30</p>
+        </div>
+        <div class="encontro" data-dia="0">
+          <p class="encontro__dia">Domingo</p>
+          <p class="encontro__nome">Culto de celebração <small>Noite</small></p>
+          <p class="encontro__hora">18h30</p>
+        </div>
+        <div class="encontro" data-dia="2">
+          <p class="encontro__dia">Terça</p>
+          <p class="encontro__nome">Círculo de oração</p>
+          <p class="encontro__hora">14h</p>
+        </div>
+        <div class="encontro" data-dia="3">
+          <p class="encontro__dia">Quarta</p>
+          <p class="encontro__nome">Culto de edificação</p>
+          <p class="encontro__hora">19h30</p>
+        </div>
+        <div class="encontro" data-dia="6">
+          <p class="encontro__dia">Sábado</p>
+          <p class="encontro__nome">Consagração</p>
+          <p class="encontro__hora">06h</p>
+        </div>
+        <div class="encontro" data-dia="6">
+          <p class="encontro__dia">Sábado</p>
+          <p class="encontro__nome">Redes</p>
+          <p class="encontro__hora">19h30</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa faixa--pedra" id="ministerios">
+    <div class="interno">
+      <h2>Ministérios</h2>
+      <p class="abertura-do-titulo">Cada um tem a sua cara, e todos têm o mesmo centro: Jesus. Entre em um e conheça.</p>
+      <div class="bento">
+        <a class="bento__item bento__item--imersao" href="#ministerios">
+          <span class="bento__para">Adolescentes e jovens</span>
+          <h3 data-texto="ministerios.t3">Geração</h3>
+          <p class="bento__texto" data-texto="ministerios.t4">Uma geração chamada à profundidade.</p>
+          <p class="bento__quando">Todo terceiro sábado do mês, 19h</p>
+          <span class="bento__ver">Conhecer <i class="seta" aria-hidden="true"></i></span>
+        </a>
+        <a class="bento__item bento__item--arca" href="#ministerios">
+          <span class="bento__para">Homens</span>
+          <h3 data-texto="ministerios.t6">Fortaleza</h3>
+          <p class="bento__texto" data-texto="ministerios.t7">Homens de fé construindo caráter, propósito e comunhão.</p>
+          <span class="bento__ver">Conhecer <i class="seta" aria-hidden="true"></i></span>
+        </a>
+        <a class="bento__item bento__item--lumi" href="#ministerios">
+          <span class="bento__para">Crianças</span>
+          <h3 data-texto="ministerios.t8">Pequenos</h3>
+          <p class="bento__texto" data-texto="ministerios.t9">Amor, fé e alegria para os pequenos.</p>
+          <span class="bento__ver">Conhecer <i class="seta" aria-hidden="true"></i></span>
+        </a>
+        <a class="bento__item bento__item--mulheres" href="#ministerios">
+          <span class="bento__para">Mulheres</span>
+          <h3 data-texto="ministerios.t10">Mulheres de Fé</h3>
+          <p class="bento__texto" data-texto="ministerios.t11">Mulheres que vivem, servem e florescem em Deus.</p>
+          <span class="bento__ver">Conhecer <i class="seta" aria-hidden="true"></i></span>
+        </a>
+        <a class="bento__item bento__item--louvor" href="#ministerios">
+          <span class="bento__para">Música</span>
+          <h3 data-texto="ministerios.t12">Louvor</h3>
+          <p class="bento__texto" data-texto="ministerios.t13">Músicos e cantores que conduzem os cultos.</p>
+          <span class="bento__ver">Conhecer <i class="seta" aria-hidden="true"></i></span>
+        </a>
+        <a class="bento__item bento__item--social" href="#ministerios">
+          <span class="bento__para">Bairro</span>
+          <h3 data-texto="ministerios.t14">Ação social</h3>
+          <p class="bento__texto" data-texto="ministerios.t15">O cuidado da igreja com o bairro.</p>
+          <span class="bento__ver">Conhecer <i class="seta" aria-hidden="true"></i></span>
+        </a>
+      </div>
+      <div class="acoes">
+        <a class="acao acao--linha" href="#ministerios">Ver todos os ministérios</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa faixa--noite faixa--jesus" id="jesus" aria-label="Versículo">
+    <div class="interno">
+      <blockquote class="jesus__versiculo">
+        <p>&ldquo;Eu sou a porta; quem entra por mim será salvo.&rdquo;</p>
+        <cite>João 10:9</cite>
+      </blockquote>
+      <svg class="jesus__biblia" viewBox="0 0 360 260" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="b-dobra-e" x1="1" x2="0"><stop offset="0" stop-color="#5A3118" stop-opacity=".22"/><stop offset=".28" stop-color="#5A3118" stop-opacity="0"/></linearGradient>
+          <linearGradient id="b-dobra-d"><stop offset="0" stop-color="#5A3118" stop-opacity=".22"/><stop offset=".28" stop-color="#5A3118" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path class="b-luz" d="M40 210V144A140 140 0 0 1 320 144V210Z"/><path class="b-luz b-luz--2" d="M78 210V144A102 102 0 0 1 282 144V210Z"/>
+        <ellipse class="b-sombra" cx="180" cy="245" rx="156" ry="9"/>
+        <path class="b-capa" d="M12 84Q96 60 180 100Q264 60 348 84V221Q348 228 340 227Q258 210 190 236Q180 241 170 236Q102 210 20 227Q12 228 12 221Z"/>
+        <g class="b-corte"><path transform="translate(0 12)" d="M180 94C150 60 80 56 28 76V204C80 184 150 188 180 218Z"/><path transform="translate(0 12)" d="M180 94C210 60 280 56 332 76V204C280 184 210 188 180 218Z"/></g>
+        <g class="b-corte b-corte--2"><path transform="translate(0 6)" d="M180 94C150 60 80 56 28 76V204C80 184 150 188 180 218Z"/><path transform="translate(0 6)" d="M180 94C210 60 280 56 332 76V204C280 184 210 188 180 218Z"/></g>
+        <path class="b-folha" d="M180 94C150 60 80 56 28 76V204C80 184 150 188 180 218Z"/><path class="b-folha" d="M180 94C210 60 280 56 332 76V204C280 184 210 188 180 218Z"/>
+        <path fill="url(#b-dobra-e)" d="M180 94C150 60 80 56 28 76V204C80 184 150 188 180 218Z"/><path fill="url(#b-dobra-d)" d="M180 94C210 60 280 56 332 76V204C280 184 210 188 180 218Z"/>
+        <g class="b-texto">
+          <text class="b-livro" x="48" y="106" transform="rotate(-6 48 106)">João</text>
+          <text class="b-cap" x="46" y="142" transform="rotate(-7 46 142)">10</text>
+          <path d="M86 124Q124 112 162 132"/><path d="M86 136Q121 124 156 144"/><path d="M48 149.0Q105 137.0 162 157"/><path d="M48 160.5Q99 148.5 150 168"/><path d="M48 172.0Q103 160.0 158 180"/><path d="M48 183.5Q105 171.5 162 192"/><path d="M48 195.0Q84 183.0 120 200"/><path d="M216 105Q264 86 312 98"/><path d="M216 116Q258 97.5 300 109.5"/><path d="M216 128Q264 109 312 121"/><path d="M216 189Q261 170 306 182"/><path d="M216 200Q242 181 268 193"/><path class="b-grifo" d="M228 145Q270 127 312 139"/><path class="b-grifo" d="M216 159Q263 140 310 152"/><path class="b-grifo" d="M216 172Q248 153 280 165"/>
+          <text class="b-num" x="215" y="142" transform="rotate(-8 215 142)">9</text>
+          <path d="M228 145Q270 127 312 139"/><path d="M216 159Q263 140 310 152"/><path d="M216 172Q248 153 280 165"/>
+        </g>
+        <path class="b-fita" d="M178 95C186 135 189 180 187 218V256L196 247L205 256V217C207 172 200 128 190 92Q184 90 178 95Z"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="faixa faixa--pedra" id="primeira-vez">
+    <div class="interno">
+      <h2>Se for sua primeira vez</h2>
+      <div class="duvidas">
+        <article class="duvida">
+          <h3>Quanto tempo dura</h3>
+          <p>O culto de domingo leva cerca de uma hora e meia, com louvor, oração e pregação.</p>
+        </article>
+        <article class="duvida">
+          <h3>Como se vestir</h3>
+          <p>Do jeito que você estiver confortável. Ninguém vai reparar na sua roupa.</p>
+        </article>
+        <article class="duvida">
+          <h3>E as crianças</h3>
+          <p>Podem ficar com você ou participar das classes do ministério infantil, com equipe preparada.</p>
+        </article>
+        <article class="duvida">
+          <h3>Vou ter que falar na frente de todo mundo</h3>
+          <p>Não. Se quiser conversar depois, a gente fica por ali no fim do culto.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa faixa--clara" id="novidades" hidden>
+    <div class="interno">
+      <h2>Novidades da igreja</h2>
+      <p class="abertura-claro">O que anda acontecendo por aqui.</p>
+      <!-- Os cartões vêm de dados/novidades.json. Sem nenhuma novidade em dia, a seção não aparece. -->
+      <div class="novidades"></div>
+      <div class="acoes">
+        <a class="acao acao--escura" href="#" rel="noopener" target="_blank" data-link="contato.instagram">Seguir @novaaurora</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa faixa--pedra" id="assista">
+    <div class="interno">
+      <div class="assista__topo">
+        <div>
+          <p class="assista__etiqueta">Palavra &amp; ensino</p>
+          <h2>Assista</h2>
+        </div>
+        <a class="assista__todas" href="#assista">Ver todas as mensagens <i class="seta" aria-hidden="true"></i></a>
+      </div>
+      <div class="videos" data-rodizio="4">
+        <article class="video" data-tag="Cultos">
+          <button class="video__tocar" type="button" data-yt="demo1" data-titulo="Domingo de celebração" aria-label="Assistir: Domingo de celebração">
+            <span class="video__play" aria-hidden="true"></span>
+          </button>
+          <h3>Domingo de celebração</h3>
+          <p>Uma mensagem de esperança para a sua semana.</p>
+        </article>
+        <article class="video" data-tag="Cultos">
+          <button class="video__tocar" type="button" data-yt="demo2" data-titulo="Noite de louvor e adoração" aria-label="Assistir: Noite de louvor e adoração">
+            <span class="video__play" aria-hidden="true"></span>
+          </button>
+          <h3>Noite de louvor e adoração</h3>
+          <p>Músicas e oração com toda a igreja.</p>
+        </article>
+        <article class="video" data-tag="Conferências">
+          <button class="video__tocar" type="button" data-yt="demo3" data-titulo="Conferência de famílias" aria-label="Assistir: Conferência de famílias">
+            <span class="video__play" aria-hidden="true"></span>
+          </button>
+          <h3>Conferência de famílias</h3>
+          <p>Ensino prático para o dia a dia da casa.</p>
+        </article>
+        <article class="video" data-tag="Cultos">
+          <button class="video__tocar" type="button" data-yt="demo4" data-titulo="Testemunhos que inspiram" aria-label="Assistir: Testemunhos que inspiram">
+            <span class="video__play" aria-hidden="true"></span>
+          </button>
+          <h3>Testemunhos que inspiram</h3>
+          <p>Histórias reais de fé e superação.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa faixa--clara">
+    <div class="interno duas-colunas">
+      <div id="oracao">
+        <h2>Posso orar por você?</h2>
+        <p>Escreva o seu pedido. Quem recebe são os pastores, e fica entre a gente.</p>
+        <div class="acoes">
+          <a class="acao acao--sol" href="#oracao">Enviar um pedido</a>
+        </div>
+      </div>
+      <div id="contribuir">
+        <h2>Contribuir</h2>
+        <p>Dízimos e ofertas sustentam os ministérios, a ação social no bairro e a manutenção da casa.</p>
+        <div class="acoes">
+          <a class="acao acao--linha" href="#contribuir">Ver como contribuir</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="interno rodape__simples">
+    <div class="rodape__marca">
+      <svg class="marca marca--rodape" aria-hidden="true"><use href="#aurora-marca"></use></svg>
+      <p><b>Igreja Nova Aurora</b><br>
+      <span data-texto="contato.endereco">Rua Exemplo, 123</span> &middot; <span data-texto="contato.bairro">Seu Bairro, Sua Cidade/UF</span></p>
+    </div>
+    <ul class="rodape__links">
+      <li><a href="#" rel="noopener" target="_blank" data-link="contato.grupo">WhatsApp</a></li>
+      <li><a href="#" rel="noopener" target="_blank" data-link="contato.instagram">Instagram</a></li>
+      <li><a href="#" rel="noopener" target="_blank" data-link="contato.youtube">YouTube</a></li>
+      <!-- TROCAR: a igreja confirma este e-mail -->
+      <li><a href="mailto:contato@seudominio.com" data-link="contato.email">E-mail</a></li>
+    </ul>
+    <p class="rodape__base">&copy; <span data-ano>2026</span> Igreja Nova Aurora. Textos bíblicos: Nova Versão Internacional (NVI®), &copy; Biblica, Inc.</p>
+  </div>
+</footer>
+
+<script src="assets/js/banco.js"></script>
+<script src="assets/js/conteudo.js"></script>
+<script src="assets/js/agenda.js"></script>
+<script src="assets/js/main.js"></script>
+<div class="demo-faixa">Site de demonstração <a href="../../index.html#projetos">Voltar ao portfólio</a></div>
+<style>
+.demo-faixa{position:fixed;z-index:9999;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;padding:9px 10px 9px 18px;border-radius:999px;font:500 .82rem Figtree,sans-serif;color:#fff;background:rgba(20,16,12,.8);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.25);white-space:nowrap}
+.demo-faixa a{background:#fff;color:#111;padding:6px 14px;border-radius:999px;font-weight:600}
+.video__tocar{background:linear-gradient(135deg,#3a1e0a,#c25d00)}
+</style>
+<script>document.addEventListener("click",function(e){var b=e.target.closest("[data-yt^=demo]");if(b){e.preventDefault();e.stopImmediatePropagation();}},true);</script>
+</body>
+</html>

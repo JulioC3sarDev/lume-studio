@@ -1,0 +1,133 @@
+/* Temas promocionais: trocam só as variáveis de cor (data-promo na <html>). Funcionam no modo escuro e no claro. */
+
+/* Natal */
+:root[data-promo="natal"]{--brand:#c4000f;--ac:#f0202c;--brand-ink:#ffffff;--strk:rgba(196,0,15,.9);--fillw:rgba(196,0,15,.18);--ph1:#2a1a16;--ph2:#18100e}
+:root[data-promo="natal"][data-theme="light"]{--ac:#a8000d;--hl1:#b8000e;--hl2:#c4000f;--strk:rgba(184,0,14,.7);--fillw:rgba(196,0,15,.07);--ph1:#f6e1dd;--ph2:#eccdc8}
+
+/* Black Friday */
+:root[data-promo="blackfriday"]{--brand:#e0b030;--brand-ink:#1a1608;--strk:rgba(224,176,48,.85);--fillw:rgba(224,176,48,.12);--ph1:#2a2616;--ph2:#18170f}
+:root[data-promo="blackfriday"][data-theme="light"]{--ac:#8a6a00;--hl1:#a87d00;--hl2:#e0b030;--ph1:#f4eed2;--ph2:#e9e0b8}
+
+/* Dia das Mães */
+:root[data-promo="maes"]{--brand:#ec6fa5;--brand-ink:#3a0a20;--strk:rgba(236,111,165,.9);--fillw:rgba(236,111,165,.16);--ph1:#2a1620;--ph2:#180e13}
+:root[data-promo="maes"][data-theme="light"]{--ac:#b0295f;--hl1:#d6457f;--hl2:#ec6fa5;--strk:rgba(214,69,127,.7);--fillw:rgba(236,111,165,.08);--ph1:#f7dfe8;--ph2:#eecbd9}
+
+/* Páscoa */
+:root[data-promo="pascoa"]{--brand:#7b4a2c;--brand-ink:#fff1de;--ac:#e3ae7e;--hl1:#e3ae7e;--hl2:#f3d1ab;--strk:rgba(227,174,126,.9);--fillw:rgba(123,74,44,.28);--ph1:#261a12;--ph2:#150f0a}
+:root[data-promo="pascoa"][data-theme="light"]{--ac:#7b4a2c;--hl1:#7b4a2c;--hl2:#a8693f;--strk:rgba(123,74,44,.7);--fillw:rgba(123,74,44,.08);--ph1:#f1e2d4;--ph2:#e6d0bc}
+
+/* São João */
+:root[data-promo="saojoao"]{--brand:#ff9f1c;--brand-ink:#2a1200;--strk:rgba(255,159,28,.9);--fillw:rgba(255,159,28,.16);--ph1:#2a1c0c;--ph2:#181008}
+:root[data-promo="saojoao"][data-theme="light"]{--ac:#a85d00;--hl1:#d98200;--hl2:#ff9f1c;--strk:rgba(217,130,0,.7);--fillw:rgba(255,159,28,.08);--ph1:#f9e6c6;--ph2:#f0d6a8}
+
+
+/* partículas temáticas (criadas em themes.js) */
+#fx{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+:root[data-promo="natal"] #fx{z-index:-1}
+.fxp{position:absolute;line-height:1;will-change:transform;animation-timing-function:linear;animation-iteration-count:infinite;color:var(--brand);text-shadow:0 0 6px rgba(0,0,0,.25)}
+.fxp.down{top:-6%;animation-name:fxdown}
+.fxp.up{bottom:-6%;animation-name:fxup}
+@keyframes fxdown{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--sw),55vh) rotate(180deg)}100%{transform:translate(0,112vh) rotate(360deg)}}
+@keyframes fxup{0%{transform:translate(0,0) rotate(-12deg)}50%{transform:translate(var(--sw),-55vh) rotate(12deg)}100%{transform:translate(0,-112vh) rotate(-12deg)}}
+:root[data-promo="natal"] .fxp{color:#fff}
+
+/* Natal: pisca-pisca no fio sob a faixa */
+:root[data-promo="natal"] :root[data-promo="natal"] .promobar::after{content:"";position:absolute;left:0;right:0;top:100%;height:20px;pointer-events:none;
+  background:
+   radial-gradient(circle 5px at 15px 11px,#ff3b3b 92%,transparent) 0 0/120px 20px,
+   radial-gradient(circle 5px at 45px 11px,#ffd23f 92%,transparent) 0 0/120px 20px,
+   radial-gradient(circle 5px at 75px 11px,#2ecc71 92%,transparent) 0 0/120px 20px,
+   radial-gradient(circle 5px at 105px 11px,#3aa0ff 92%,transparent) 0 0/120px 20px;
+  filter:drop-shadow(0 0 5px rgba(255,255,255,.55));animation:twinkle 1.6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+
+/* Dia das Mães */
+
+/* Páscoa */
+
+:root[data-promo="saojoao"] .fxp{color:#ffb347}
+:root[data-promo="natal"][data-theme="light"] .fxp{color:#8fbfe6;text-shadow:0 0 4px rgba(255,255,255,.8)}
+
+/* mensagem da data comemorativa: cartão no cardápio, nas cores do tema */
+.promocard{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;background:var(--brand);color:var(--brand-ink);border-radius:18px;padding:16px 22px;margin-bottom:22px;animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.promocard::after{content:"";position:absolute;right:-34px;top:-44px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.14);pointer-events:none}
+.promocard[hidden]{display:none}
+.pc-ic{flex:none;width:58px;height:58px;border-radius:16px;background:var(--brand-ink);display:grid;place-items:center;font-size:1.9rem;line-height:1}
+.promocard b{display:block;font-family:var(--font-display);font-weight:400;font-size:1.7rem;letter-spacing:.03em;text-transform:uppercase;line-height:1.05}
+.promocard .pc-t{display:block;margin-top:4px;font-weight:600;font-size:1.02rem;line-height:1.3;opacity:.92}
+:root[data-promo="blackfriday"] .promocard{background:var(--surface);color:#e0b030;border:1px solid rgba(224,176,48,.45)}
+:root[data-promo="blackfriday"] .pc-ic{background:#e0b030;color:#1a1608}
+:root[data-promo="blackfriday"] .promocard b{animation:bfpulse 1.4s ease-in-out infinite alternate}
+@keyframes bfpulse{from{text-shadow:0 0 0 rgba(224,176,48,0)}to{text-shadow:0 0 10px rgba(224,176,48,.45)}}
+@media (max-width:560px){.promocard{padding:13px 16px;gap:13px}.pc-ic{width:48px;height:48px;font-size:1.6rem}.promocard b{font-size:1.35rem}.promocard .pc-t{font-size:.95rem}}
+@media (prefers-reduced-motion:reduce){:root[data-promo="blackfriday"] .promocard b{animation:none}}
+
+/* enfeites da data presos na barra, pendurados entre as gotas (criados em themes.js dentro de #drips) */
+#promobar{display:none!important}
+.deco{position:absolute;inset:0;pointer-events:none}
+.od{position:absolute;top:-6px;width:0;transform-origin:50% 0;animation:swing var(--sw) ease-in-out var(--dl) infinite alternate}
+.od u{position:absolute;left:-.75px;top:0;width:1.5px;height:calc(var(--h) + 6px);background:rgba(255,255,255,.55);border-radius:1px}
+.od svg{position:absolute;left:calc(var(--s) / -2);top:calc(var(--h) + 4px);width:var(--s);height:calc(var(--s) * 1.35);color:var(--c);overflow:visible}
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes glowtw{from{filter:drop-shadow(0 0 2px currentColor) brightness(.75)}to{filter:drop-shadow(0 0 8px currentColor) brightness(1.25)}}
+.deco.bulb .od svg{animation:glowtw 1.3s ease-in-out var(--dl) infinite alternate}
+@media (prefers-reduced-motion:reduce){.od,.deco .od svg,.deco-top{animation:none!important}}
+
+/* enfeites de topo presos na borda da barra */
+.deco-top{position:absolute;left:0;right:0;pointer-events:none;z-index:7}
+.deco-top.pine{bottom:-24px;height:30px;background-repeat:repeat-x;background-size:96px 30px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.deco-top.flowers{bottom:-28px;height:36px;background-repeat:repeat-x;background-size:96px 36px;filter:drop-shadow(0 2px 1px rgba(90,10,50,.3))}
+.deco-top.bunting{bottom:-29px;height:34px;background-repeat:repeat-x;background-size:120px 34px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35));transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:skewX(-1.2deg)}to{transform:skewX(1.2deg)}}
+.deco-top.tape{bottom:-7px;height:14px;background:repeating-linear-gradient(-45deg,#201f17 0 12px,#e0b030 12px 24px);border-block:2px solid #201f17;box-shadow:0 3px 8px rgba(0,0,0,.5)}
+
+/* arte de cada tema no cartão da campanha */
+.promocard::after{content:"";background:none;width:auto;height:auto;border-radius:0;right:14px;top:50%;font-size:4.6rem;line-height:1;opacity:.28;transform:translateY(-50%) rotate(10deg)}
+:root[data-promo="natal"] .promocard::after{content:"🎄"}
+:root[data-promo="maes"] .promocard::after{content:"💐"}
+:root[data-promo="pascoa"] .promocard::after{content:"🐰";font-size:5rem;opacity:.35}
+:root[data-promo="saojoao"] .promocard::after{content:none}
+:root[data-promo="blackfriday"] .promocard::after{content:"%";font-family:var(--font-display);font-size:6rem;color:#e0b030;opacity:.12;transform:translateY(-50%) rotate(-12deg)}
+@media (max-width:560px){.promocard::after{font-size:3.4rem;right:8px}:root[data-promo="blackfriday"] .promocard::after{font-size:4.4rem}}
+
+/* o queijo derretido (gotas) só aparece no tema padrão */
+:root[data-promo]:not([data-promo="pascoa"]) .drips .g{display:none}
+:root[data-promo] .od{top:0}
+:root[data-promo] .od u{height:var(--h)}
+:root[data-promo] .od svg{top:calc(var(--h) - 3px)}
+
+
+/* São João: varais de bandeirinhas logo abaixo do amarelo */
+:root[data-promo="saojoao"] .topnav{margin-bottom:58px}
+.deco-top.varal{top:100%;height:56px;overflow:hidden}
+.deco-top.varal svg{display:block}
+.deco-top.varal .bd{transform-origin:0 0;animation:bandeira 2.4s ease-in-out infinite alternate}
+@keyframes bandeira{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.deco-top.varal .bd{animation:none}}
+
+/* São João: fogueiras */
+.pc-fire{position:absolute;right:16px;bottom:-4px;width:78px;pointer-events:none}
+.fire-corner{position:fixed;bottom:8px;width:88px;z-index:28;pointer-events:none;display:none;filter:drop-shadow(0 0 22px rgba(255,120,0,.6))}
+.fire-corner.l{left:14px}.fire-corner.r{right:14px}
+.fire-corner svg,.pc-fire svg{display:block;width:100%;height:auto;overflow:visible}
+.fl1,.fl2,.fl3{transform-box:view-box;transform-origin:40px 78px}
+.fl1{animation:flame 1.15s ease-in-out infinite alternate}
+.fl2{animation:flame 0.85s ease-in-out -.3s infinite alternate}
+.fl3{animation:flame 0.65s ease-in-out -.5s infinite alternate}
+@keyframes flame{0%{transform:scale(1,.9) skewX(-3deg)}50%{transform:scale(.94,1.05) skewX(2deg)}100%{transform:scale(1.04,.95) skewX(-2deg)}}
+.sp{animation:spark 1.9s linear infinite;opacity:0}
+.sp.s2{animation-delay:-.6s}.sp.s3{animation-delay:-1.2s}
+@keyframes spark{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-34px) translateX(6px);opacity:0}}
+@media (min-width:1300px){.fire-corner{display:block}}
+@media (max-width:560px){.pc-fire{width:58px;right:10px}}
+@media (prefers-reduced-motion:reduce){.fl1,.fl2,.fl3,.sp{animation:none!important}}
+
+/* borda da barra sem corte seco nos temas de data (recorte em festão, onda ou serrilha) */
+.deco-edge{position:absolute;left:0;right:0;top:calc(100% - 1px);background:var(--brand);z-index:6;pointer-events:none}
+
+/* cortina da troca de tema (swapPromo em themes.js) */
+.swap{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:24px;background:var(--c);color:var(--ink)}
+.swap::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:80px;background:var(--c);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Cpath d='M0 0H120V10C112 10 112 20 112 30a9 9 0 0 1-18 0C94 16 86 14 80 14S70 24 70 52a11 11 0 0 1-22 0C48 24 42 12 34 12S26 18 26 22a8 8 0 0 1-16 0C10 12 6 10 0 10Z'/%3E%3C/svg%3E") repeat-x 0 0/120px 80px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Cpath d='M0 0H120V10C112 10 112 20 112 30a9 9 0 0 1-18 0C94 16 86 14 80 14S70 24 70 52a11 11 0 0 1-22 0C48 24 42 12 34 12S26 18 26 22a8 8 0 0 1-16 0C10 12 6 10 0 10Z'/%3E%3C/svg%3E") repeat-x 0 0/120px 80px}
+.swap b{font-family:var(--font-display);font-weight:400;font-size:clamp(2.6rem,11vw,5.5rem);line-height:1.05;text-transform:uppercase;text-align:center}

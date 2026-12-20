@@ -1,0 +1,42 @@
+/* Layout: capa preta com logo, chips de categoria fixos, lista de pratos em grade e sacola lateral (desktop) ou barra inferior (celular). */
+:root{
+  --bg:#111111;
+  --surface:#1b1b1b;
+  --line:#2f2f2f;
+  --text:#f4f4f4;
+  --muted:#a6a6a6;
+  --brand:#ffc60a;
+  --ring:#ffffff;--ring2:#161616;
+  --brand-ink:#141100;
+  --ok:#5fd18a;
+  --font-display:'Anton','Impact','Arial Narrow',sans-serif;
+  --font-body:'Barlow','Segoe UI',system-ui,sans-serif;
+  --ac:var(--brand);
+  --pillbg:rgba(255,255,255,.05);--pillbd:rgba(255,255,255,.14);--ghost:rgba(255,255,255,.28);--lead:#d8d3c4;--hl1:var(--brand);--hl2:#fff3b0;
+  --strk:color-mix(in srgb,var(--brand) 90%,transparent);--fillw:color-mix(in srgb,var(--brand) 16%,transparent);
+  --ph1:#262626;--ph2:#161616;--warn:#ff9d7a;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --ring:#161616;--ring2:#ffffff;
+  --bg:#ffffff;
+  --surface:#ffffff;
+  --line:#e6e6e6;
+  --text:#161616;
+  --muted:#666666;
+  --ok:#1f9d55;
+  --ac:#161616;
+  --pillbg:#fff;--pillbd:var(--line);--ghost:rgba(0,0,0,.28);--lead:#444444;--hl1:#c99700;--hl2:#ffc60a;
+  --strk:rgba(201,151,0,.7);--fillw:color-mix(in srgb,var(--brand) 7%,transparent);
+  --ph1:#f2f2f2;--ph2:#e8e8e8;--warn:#c2410c;
+  color-scheme:light;
+}
+
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:128px;overflow-anchor:auto}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ring,#161616);outline-offset:2px;box-shadow:0 0 0 5px var(--ring2,#fff)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{box-shadow:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}

@@ -1,0 +1,74 @@
+/* continua o cartaz amarelo do topo no resto do site (carregar por último) */
+
+/* títulos de seção em maiúsculas e amarelos */
+.sec h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.1;letter-spacing:0;text-transform:uppercase;color:var(--ac);margin-bottom:8px}
+.sec{margin-bottom:42px}
+
+/* busca e categorias chapadas, sem contornos */
+.search{border-color:transparent}
+.chip{border-color:transparent}
+.chip:hover{border-color:var(--ac)}
+.chip.on,.chip.on:hover{border-color:transparent}
+
+/* pratos em lista calma: foto pequena (as originais têm pouca resolução), sem blocos de cor */
+.feat,.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:0 40px;margin:0;padding:0;overflow:visible}
+.feat .card,.grid .card{flex-direction:row;gap:16px;min-height:0;padding:18px 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.card:hover{box-shadow:none}
+.feat .ph,.grid .ph{width:112px;height:112px;min-height:0;aspect-ratio:1;flex:none;align-self:flex-start;border-radius:10px}
+.feat .ph::after{display:none}
+.feat .tag{display:none}
+.feat .body,.grid .body{padding:0;min-width:0;gap:4px}
+.card h3{font-size:1.08rem}
+.card p{-webkit-line-clamp:2;min-height:0}
+.pb{font-family:var(--font-body);font-size:1.05rem;font-weight:700;letter-spacing:0;color:var(--text)}
+.add{background:var(--surface);color:var(--ac);border:1px solid var(--line);border-radius:10px;height:38px;padding:0 16px}
+.add:hover{filter:none;border-color:var(--ac)}
+.stepper{border-radius:10px}
+.sec .fdots{display:none}
+
+/* tema claro: campos com preenchimento, botão amarelo e traço sob os títulos (só branco e preto ficava sem vida) */
+:root[data-theme="light"] .search,
+:root[data-theme="light"] .chip{background:#f3f3f3}
+:root[data-theme="light"] .chip.on{background:transparent}
+:root[data-theme="light"] .chip:hover{border-color:var(--brand)}
+:root[data-theme="light"] .add:not(:disabled){background:var(--brand);color:var(--brand-ink);border-color:transparent}
+:root[data-theme="light"] .add:not(:disabled):hover{filter:brightness(.95)}
+:root[data-theme="light"] .sec h2::after{content:"";display:block;width:44px;height:5px;border-radius:99px;background:var(--brand);margin-top:6px}
+:root[data-theme="light"] .card .ph,
+:root[data-theme="light"] .dph{box-shadow:inset 0 0 0 1px var(--line);outline:1px solid var(--line);outline-offset:-1px}
+
+/* rodapé amarelo fecha a página */
+footer{background:var(--brand);color:var(--brand-ink);border:0;font-weight:500}
+footer .fcol,footer .fcol strong,footer a,footer .fsmall{color:var(--brand-ink)}
+footer a{text-decoration:underline;text-underline-offset:3px}
+footer .fcol .fbrand{font-size:clamp(2rem,4vw,3rem);line-height:1;text-transform:uppercase}
+footer .fsmall{border-color:color-mix(in srgb,var(--brand-ink) 30%,transparent)}
+
+@media (max-width:560px){
+  .sec{margin-bottom:34px}
+  .sec h2{margin-bottom:4px}
+  .feat .card,.grid .card{gap:12px;padding:14px 0}
+  .feat .ph,.grid .ph{width:92px;height:92px}
+  .card h3{font-size:1rem}
+}
+
+/* janelas, carrinho e campos na mesma linguagem do cardápio */
+dl.info dt,.sug>b,footer .fcol strong,.tag{text-transform:none;letter-spacing:0}
+dl.info dt{font-size:.9rem;color:var(--muted);font-weight:600}
+.sug>b{font-size:1rem}
+footer .fcol strong{font-size:.95rem}
+#st1,#st2{display:grid;gap:14px}
+.field input,.field select,.field textarea,.seg label{border-radius:10px}
+:root[data-theme="light"] .field input,:root[data-theme="light"] .field select,:root[data-theme="light"] .field textarea{background:#f3f3f3;border-color:transparent}
+:root[data-theme="light"] .field :is(input,select,textarea):focus{background:#fff;border-color:#161616}
+:root[data-theme="light"] .seg label:has(input:checked){background:color-mix(in srgb,var(--brand) 16%,#fff)}
+:root[data-theme="light"] .dlg h2::after{content:"";display:block;width:44px;height:5px;margin-top:6px;border-radius:3px;background:var(--brand)}
+.stepper{border-color:var(--line)}
+.stepper button{color:var(--text)}
+.stepper button:hover{color:var(--brand-ink)}
+.stepper button:focus-visible{outline-offset:-3px}
+:root[data-theme="light"] .stepper{border-color:#d4d4d4}
+.row.total span:last-child{font-family:var(--font-body);font-weight:700;letter-spacing:0}
+
+/* alvos de toque do rodapé (v120) */
+footer a,dl.info dd a{display:inline-block;padding:7px 0}
