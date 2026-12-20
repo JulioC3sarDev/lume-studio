@@ -7,7 +7,7 @@ Sem isso o chat funciona normalmente, com respostas prontas. Com isso, ele enten
 3. **Colar o código:** abra o Worker criado, clique em "Edit code", apague tudo e cole o conteúdo do arquivo `worker.js`. Clique em "Deploy".
 4. **Guardar a chave:** em "Settings → Variables and Secrets" adicione:
    - `GEMINI_API_KEY` (tipo Secret) = sua chave do passo 1
-   - `ORIGEM` (tipo Text) = o endereço do seu site, ex.: `https://atlasstudio.com.br` (impede que outros sites usem o seu chat)
+   - `ORIGEM` (tipo Text) = o endereço do seu site, ex.: `https://lumestudio.com.br` (impede que outros sites usem o seu chat)
 5. **Ligar no site:** copie o endereço do Worker (algo como `https://atlas-chat.seunome.workers.dev`) e cole em `projects.js`, no campo `chatIA`.
 
 Se o endereço ficar vazio ou o servidor falhar, o chat volta sozinho às respostas prontas.

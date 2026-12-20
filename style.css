@@ -77,11 +77,9 @@ a { color: inherit; text-decoration: none; }
 .nav {
   position: sticky; top: 14px; z-index: 20; margin: 14px auto 0; width: min(1100px, calc(100% - 28px));
   display: flex; justify-content: space-between; align-items: center;
-  padding: 10px 14px 10px 24px; border-radius: 999px;
+  gap: 22px; padding: 10px 14px 10px 26px; border-radius: 999px;
 }
-.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; }
-.logo svg { width: 34px; height: 34px; flex: none; filter: drop-shadow(0 4px 12px rgba(255,198,10,.35)); transition: transform .5s cubic-bezier(.3,1.5,.5,1); }
-.logo:hover svg { transform: rotate(-12deg) scale(1.08); }
+.logo { display: flex; align-items: center; margin-right: auto; white-space: nowrap; font-weight: 800; font-size: 1.4rem; letter-spacing: -.03em; }
 .nav nav { display: flex; align-items: center; gap: 22px; font-size: .95rem; color: var(--muted); }
 .nav nav a { padding: 10px 6px; }
 .nav nav a:hover { color: var(--text); }
@@ -224,10 +222,6 @@ a.vitrine { display: block; min-height: 430px; padding: 64px 0 0 7%; color: inhe
   .projeto { grid-template-columns: 1fr; }
   .projeto.inverso .vitrine { order: 0; }
   .vitrine { min-height: 260px; }
-}
-@media (max-width: 600px) {
-  .nav nav a:not(.btn) { display: none; }
-  .nav { padding-left: 20px; }
 }
 /* Sem suporte a vidro: fundo sólido legível */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -386,3 +380,109 @@ html { scrollbar-color: var(--accent) #07122b; }
   .nav, .hero .eyebrow, .hero h1, .hero .lead, .hero .hero-cta, .stats > div { animation: none !important; }
   .btn::after { display: none; }
 }
+
+
+
+/* ===== Celular ===== */
+html { -webkit-text-size-adjust: 100%; }
+a, button, .chip, .chat-op { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* Fundo mais leve: luzes em degradê (sem desfoque pesado nem mistura de cores) e sem granulado */
+@media (max-width: 700px) {
+  .bg .blob { filter: none; mix-blend-mode: normal; opacity: var(--bo, .75); background: radial-gradient(closest-side, var(--bc), transparent); }
+  .b1 { --bc: #1d4ed8; width: 130vw; height: 130vw; left: -45vw; top: -40vw; }
+  .b2 { --bc: #0e7490; width: 110vw; height: 110vw; right: -50vw; top: 28vh; }
+  .b3 { --bc: #1e3a8a; width: 130vw; height: 130vw; left: -20vw; bottom: -45vw; }
+  .b4 { --bc: #38bdf8; --bo: .32; width: 80vw; height: 80vw; right: -20vw; top: -16vw; }
+  .grao { display: none; }
+  .glass::before { mix-blend-mode: normal; opacity: .5; }
+}
+
+/* Telas de toque: nada fica "grudado" no estado de mouse em cima */
+@media (hover: none) {
+  .projeto:hover, .stats > div:hover, .service:hover {
+    transform: none;
+    box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.08), inset 0 0 22px rgba(255,255,255,.06), 0 18px 50px -18px rgba(0,0,0,.55);
+  }
+  .projeto:hover .aparelho, .projeto:hover .celular, .btn:hover { transform: none; }
+  .btn:hover::after { transform: translateX(-130%); }
+  .luz { display: none; }
+}
+
+@media (max-width: 600px) {
+  :root { --blur: blur(16px) saturate(160%); --radius: 24px; }
+  html { scroll-padding-top: 84px; }
+
+  .nav { top: 10px; margin-top: 10px; width: calc(100% - 20px); }
+
+  .hero { padding: 52px 20px 24px; }
+  .hero h1 { font-size: clamp(2.3rem, 11.5vw, 3rem); }
+  .lead { margin: 20px 0 28px; }
+  .hero-cta { flex-direction: column; }
+  .hero-cta .btn { width: 100%; text-align: center; padding: 16px 24px; }
+  .stats { gap: 10px; margin-top: 36px; }
+  .stats > div { padding: 16px 20px; }
+
+  .section { padding: 48px 14px; }
+  .section-head { margin-bottom: 22px; padding: 0 6px; }
+
+  /* Exemplos: só o celular, grande, saindo por baixo do quadro (uma página carregada por projeto, não duas) */
+  .grid { gap: 22px; }
+  .projeto { padding: 10px; gap: 6px; }
+  a.vitrine, .vitrine { min-height: 370px; padding: 0; border-radius: 20px; }
+  .num-proj { top: 10px; left: 16px; font-size: 4rem; }
+  .janela { display: none; }
+  .celular, .projeto.inverso .celular { left: 0; right: 0; margin: 0 auto; bottom: -70px; width: 58%; min-width: 0; padding: 6px; border-radius: 30px; }
+  .tela-cel { border-radius: 24px; }
+  .ver { display: none; } /* o botão "Ver o exemplo" logo abaixo já faz isso */
+  .info { padding: 18px 12px 12px; gap: 12px; }
+  .projeto h3 { font-size: 1.7rem; }
+  .desc { font-size: 1rem; }
+  .acoes { flex-direction: column; margin-top: 6px; }
+  .acoes .btn { width: 100%; text-align: center; }
+
+  .services { grid-template-columns: 1fr; gap: 12px; }
+  .service { padding: 24px 22px; }
+
+  .cta { width: calc(100% - 28px); margin: 10px auto 40px; padding: 48px 20px; }
+  .footer { padding: 28px 20px 110px; }
+
+  /* Chat: ocupa a área visível da tela e acompanha o teclado */
+  .chat-abrir { width: 58px; height: 58px; }
+  .chat { top: calc(var(--vt, 0px) + 8px); bottom: auto; left: 8px; right: 8px; width: auto; height: calc(100vh - 16px); height: calc(var(--vh, 100dvh) - 16px); border-radius: 26px; }
+  .chat-form input { font-size: 16px; }
+  .chat { background: linear-gradient(165deg, #16213d, #070c18); } /* tela cheia: fundo firme, sem a página aparecendo por trás */
+  .msg { max-width: 88%; }
+  html.chat-aberto, html.chat-aberto body { overflow: hidden; }
+}
+
+/* ===== Barra do topo ===== */
+.so-menu, .menu-btn { display: none; }
+.menu-btn { position: relative; flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer; background: rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); transition: background .25s; }
+.menu-btn:hover { background: rgba(255,255,255,.2); }
+.menu-btn span { position: absolute; left: 13px; right: 13px; height: 2px; border-radius: 2px; background: var(--text); transition: transform .35s cubic-bezier(.3,1.3,.5,1), top .35s; }
+.menu-btn span:nth-child(1) { top: 18px; }
+.menu-btn span:nth-child(2) { top: 24px; }
+.nav.aberto .menu-btn span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.nav.aberto .menu-btn span:nth-child(2) { top: 21px; transform: rotate(-45deg); }
+
+@media (max-width: 700px) {
+  .nav { gap: 8px; padding: 8px 8px 8px 20px; }
+  .logo { font-size: 1.3rem; }
+  .nav-cta { padding: 12px 20px; }
+  .menu-btn, .so-menu { display: block; }
+  .menu-btn { display: grid; }
+  /* menu: painel de vidro que desce da barra */
+  .nav nav {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px; border-radius: 26px; font-size: 1.05rem; color: var(--text);
+    background: linear-gradient(165deg, #16213d, #0a1226); border: 1px solid rgba(255,255,255,.16);
+    box-shadow: inset 0 1.5px 0 rgba(255,255,255,.4), 0 30px 60px -20px rgba(0,0,0,.8);
+  }
+  .nav.aberto nav { display: flex; animation: desce .3s cubic-bezier(.2,.8,.2,1) both; }
+  .nav nav a { display: flex; align-items: center; min-height: 54px; padding: 0 18px; border-radius: 18px; font-weight: 500; }
+  .nav nav a + a { background: linear-gradient(rgba(255,255,255,.1), rgba(255,255,255,.1)) center top / calc(100% - 36px) 1px no-repeat; }
+  .nav nav a:hover, .nav nav a:active { background-color: rgba(255,255,255,.08); }
+  .nav nav a:not(.btn)::after { display: none; }
+}
+@media (max-width: 360px) { .nav { padding-left: 16px; } .logo { font-size: 1.1rem; } .nav-cta { padding: 12px 12px; } }
+@media (prefers-reduced-motion: reduce) { .nav.aberto nav { animation: none; } }

@@ -3,7 +3,7 @@
 // ============================================================
 
 const SITE = {
-  nome: "Atlas Studio",
+  nome: "Lume Studio",
   slogan: "Fazemos o site do seu restaurante, da sua igreja, do seu negócio.",
   descricao:
     "Seu cliente ou membro encontra tudo pelo celular: cardápio, cultos, agenda, avisos. Nós cuidamos de tudo, do início ao fim.",

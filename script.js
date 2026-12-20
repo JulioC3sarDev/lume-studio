@@ -96,6 +96,15 @@ if (matchMedia("(hover: hover)").matches && !matchMedia("(prefers-reduced-motion
   const marca = () => { const r = scrollY > 24; if (r !== rolou) { rolou = r; nav.classList.toggle("rolou", r); } };
   addEventListener("scroll", marca, { passive: true }); marca();
 
+  // Menu do celular: abre e fecha com o botão, ao escolher um item, com Esc ou ao tocar fora
+  const botaoMenu = nav.querySelector(".menu-btn");
+  const menu = (abrir) => { nav.classList.toggle("aberto", abrir); botaoMenu.setAttribute("aria-expanded", String(abrir)); botaoMenu.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu"); };
+  botaoMenu.addEventListener("click", () => menu(!nav.classList.contains("aberto")));
+  nav.querySelectorAll("#menu a").forEach((a) => a.addEventListener("click", () => menu(false)));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") menu(false); });
+  document.addEventListener("click", (e) => { if (!nav.contains(e.target)) menu(false); });
+  matchMedia("(min-width: 701px)").addEventListener("change", () => menu(false));
+
   if (!matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
   document.querySelectorAll(".projeto").forEach((card) => {
     const v = card.querySelector("a.vitrine");

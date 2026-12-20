@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-<defs><linearGradient id="ag" x1="10" y1="6" x2="56" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#fff1b8"/><stop offset="1" stop-color="#ffc60a"/></linearGradient></defs>
-<circle cx="32" cy="32" r="26" stroke="url(#ag)" stroke-width="3.5"/>
-<ellipse cx="32" cy="32" rx="11" ry="26" stroke="url(#ag)" stroke-width="1.6" opacity=".4"/>
-<path d="M6.5 32h51" stroke="url(#ag)" stroke-width="1.6" opacity=".4"/>
-<path d="M19 46 32 17l13 29" stroke="url(#ag)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M25.5 37h13" stroke="url(#ag)" stroke-width="4" stroke-linecap="round"/>
-<circle cx="50.4" cy="13.6" r="5" fill="url(#ag)"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><defs><linearGradient id="lm-ouro" x1="20" y1="6" x2="46" y2="52" gradientUnits="userSpaceOnUse"><stop stop-color="#fff3b0"/><stop offset=".42" stop-color="#ffc60a"/><stop offset="1" stop-color="#ff8a00"/></linearGradient><radialGradient id="lm-halo" cx="30" cy="30" r="30" gradientUnits="userSpaceOnUse"><stop stop-color="#ffc60a" stop-opacity=".38"/><stop offset="1" stop-color="#ffc60a" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="30" r="30" fill="url(#lm-halo)"/><g transform="translate(-3 4.5)"><path d="M18 45V28C18 18 24 12 29 5C36 13 38 21 34 29C32 33 29 35 28 38V40H47a5 5 0 0 1 0 10H23a5 5 0 0 1-5-5Z" fill="url(#lm-ouro)"/><path d="M27.4 15C31 19.5 31 24.5 28.6 28.6C26.6 25.4 26 20 27.4 15Z" fill="#fffdf0" fill-opacity=".92"/><circle cx="45" cy="21" r="2.3" fill="#ffd23f"/><circle cx="49.5" cy="12.5" r="1.4" fill="#fff3b0"/></g></svg>

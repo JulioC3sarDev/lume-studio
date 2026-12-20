@@ -1,4 +1,4 @@
-/* Assistente de contato do Atlas Studio.
+/* Assistente de contato do Lume Studio.
    Funciona sozinho no navegador: conduz a conversa em perguntas simples e,
    no fim, monta o resumo do pedido e envia pelo WhatsApp ou e-mail. */
 (function () {
@@ -7,15 +7,15 @@
   const usaIA = () => !!(SITE.chatIA && /^https:\/\//.test(SITE.chatIA));
   const botao = el("button", "chat-abrir glass");
   botao.type = "button";
-  botao.setAttribute("aria-label", "Abrir conversa com o Atlas Studio");
+  botao.setAttribute("aria-label", "Abrir conversa com o Lume Studio");
   botao.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><span class="chat-ponto"></span>';
 
   const janela = el("section", "chat glass");
   janela.setAttribute("role", "dialog");
-  janela.setAttribute("aria-label", "Conversa com o Atlas Studio");
+  janela.setAttribute("aria-label", "Conversa com o Lume Studio");
   janela.hidden = true;
   janela.innerHTML =
-    '<header class="chat-topo"><div class="chat-av" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#1a1400" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="25" stroke-width="3"/><path d="M20 45 32 18l12 27M25.5 37h13"/></svg></div><div><b>Atlas Studio</b><small>' + (usaIA() ? "Assistente com IA · pode errar" : "Resposta na hora") + '</small></div>' +
+    '<header class="chat-topo"><div class="chat-av" aria-hidden="true"><svg viewBox="0 0 64 64" fill="#1a1400" aria-hidden="true"><g transform="translate(-3 4.5)"><path d="M18 45V28C18 18 24 12 29 5C36 13 38 21 34 29C32 33 29 35 28 38V40H47a5 5 0 0 1 0 10H23a5 5 0 0 1-5-5Z"/></g></svg></div><div><b>Lume Studio</b><small>' + (usaIA() ? "Assistente com IA · pode errar" : "Resposta na hora") + '</small></div>' +
     '<button type="button" class="chat-fechar" aria-label="Fechar conversa">×</button></header>' +
     '<div class="chat-msgs" id="chat-msgs" aria-live="polite"></div>' +
     '<div class="chat-opcoes" id="chat-opcoes"></div>' +
@@ -24,6 +24,7 @@
   const dica = el("div", "chat-dica", "Posso ajudar? 👋"); dica.hidden = true; dica.setAttribute("aria-hidden", "true");
   document.body.append(botao, dica, janela);
   // convite discreto, uma vez por visita, só se a conversa ainda não foi aberta
+  const toque = matchMedia("(hover: none)").matches; // celular/tablet: não abre o teclado sozinho
   let dicaVista = false; try { dicaVista = sessionStorage.getItem("chat-dica") === "1"; } catch (e) {}
   if (!dicaVista) setTimeout(() => { if (janela.hidden) { dica.hidden = false; try { sessionStorage.setItem("chat-dica", "1"); } catch (e) {} setTimeout(() => (dica.hidden = true), 7000); } }, 6000);
   const msgs = janela.querySelector("#chat-msgs"), ops = janela.querySelector("#chat-opcoes"),
@@ -151,7 +152,7 @@
       digitando.remove();
       respostaPronta(t);
     } finally {
-      clearTimeout(timer); ocupado = false; form.classList.remove("ocupado"); inp.focus();
+      clearTimeout(timer); ocupado = false; form.classList.remove("ocupado"); if (!toque) inp.focus();
     }
   }
   function responderLivre(t) { return usaIA() ? perguntarIA(t) : respostaPronta(t); }
@@ -183,9 +184,17 @@
     janela.hidden = false; dica.hidden = true; botao.classList.add("aberto");
     botao.querySelector(".chat-ponto").hidden = true;
     if (!iniciou) { iniciou = true; inicio(); }
-    inp.focus();
+    document.documentElement.classList.add("chat-aberto");
+    if (!toque) inp.focus();
   }
-  function fechar() { janela.hidden = true; botao.classList.remove("aberto"); botao.focus(); }
+  function fechar() { janela.hidden = true; botao.classList.remove("aberto"); document.documentElement.classList.remove("chat-aberto"); botao.focus(); }
+
+  /* Celular: a janela acompanha a área visível (com o teclado aberto) */
+  const vv = window.visualViewport;
+  if (vv) {
+    const ajustar = () => { janela.style.setProperty("--vt", vv.offsetTop + "px"); janela.style.setProperty("--vh", vv.height + "px"); };
+    vv.addEventListener("resize", ajustar); vv.addEventListener("scroll", ajustar); ajustar();
+  }
   botao.addEventListener("click", () => (janela.hidden ? abrir() : fechar()));
   janela.querySelector(".chat-fechar").addEventListener("click", fechar);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !janela.hidden) fechar(); });
