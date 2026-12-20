@@ -79,12 +79,35 @@ $("#grid").innerHTML = PROJETOS.map(card).join("");
 
   // Menu do celular: abre e fecha com o botão, ao escolher um item, com Esc ou ao tocar fora
   const botaoMenu = nav.querySelector(".menu-btn");
-  const menu = (abrir) => { nav.classList.toggle("aberto", abrir); botaoMenu.setAttribute("aria-expanded", String(abrir)); botaoMenu.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu"); };
+  const menu = (abrir) => { nav.classList.toggle("aberto", abrir); document.documentElement.classList.toggle("menu-aberto", abrir); if (abrir) nav.classList.remove("esconde"); botaoMenu.setAttribute("aria-expanded", String(abrir)); botaoMenu.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu"); };
   botaoMenu.addEventListener("click", () => menu(!nav.classList.contains("aberto")));
   nav.querySelectorAll("#menu a").forEach((a) => a.addEventListener("click", () => menu(false)));
   addEventListener("keydown", (e) => { if (e.key === "Escape") menu(false); });
   document.addEventListener("click", (e) => { if (!nav.contains(e.target)) menu(false); });
   matchMedia("(min-width: 701px)").addEventListener("change", () => menu(false));
+  // Celular: a barra some ao rolar para baixo e volta ao rolar para cima (sobra mais tela para o conteúdo)
+  const pequeno = matchMedia("(max-width: 700px)");
+  let ultimo = scrollY;
+  addEventListener("scroll", () => {
+    const y = scrollY;
+    if (!pequeno.matches || nav.classList.contains("aberto")) { nav.classList.remove("esconde"); ultimo = y; return; }
+    if (y > ultimo + 6 && y > 120) nav.classList.add("esconde");
+    else if (y < ultimo - 6 || y < 60) nav.classList.remove("esconde");
+    ultimo = y;
+  }, { passive: true });
+
+  // Marca no menu a seção que está na tela
+  if ("IntersectionObserver" in window) {
+    const links = [...nav.querySelectorAll("#menu a")];
+    const alvo = new Map(links.map((a) => [document.querySelector(a.getAttribute("href")), a]));
+    const io = new IntersectionObserver((lista) => lista.forEach(({ target, isIntersecting }) => {
+      const a = alvo.get(target); if (!a) return;
+      if (isIntersecting) { links.forEach((l) => l.removeAttribute("aria-current")); a.setAttribute("aria-current", "true"); }
+      else if (a.getAttribute("aria-current")) a.removeAttribute("aria-current");
+    }), { rootMargin: "-35% 0px -55% 0px" });
+    alvo.forEach((_, sec) => sec && io.observe(sec));
+  }
+
 
   if (!matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
   document.querySelectorAll(".projeto").forEach((card) => {
